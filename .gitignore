@@ -30,9 +30,13 @@ supabase/.temp/
 .env
 .env.*
 !.env.example
-env/*.json
-!env/example.json
+**/env/*.json
+!**/env/example.json
+supabase/functions/.env
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated localizations (flutter gen-l10n)
+apps/mobile/lib/l10n/app_localizations*.dart

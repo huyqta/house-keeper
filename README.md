@@ -2,7 +2,7 @@
 
 Ứng dụng mobile (Android + iOS) giúp gia đình quản lý thu chi: chụp hóa đơn, nhập bằng giọng nói hoặc văn bản, để Gemini AI trích xuất thông tin và trả lời câu hỏi bằng tiếng Việt. Ảnh và tệp được lưu ở một kho duy nhất do gia đình chọn (Google Drive hoặc Cloudflare R2), mỗi tệp chỉ lưu một lần.
 
-> Trạng thái: giai đoạn thiết kế. Chưa có mã nguồn.
+> Trạng thái: Giai đoạn 0 (nền tảng) đang triển khai. Xem `docs/AI_GUIDE.md`, mục "Thứ tự triển khai".
 
 ## Tài liệu
 
@@ -23,3 +23,31 @@ Flutter · Riverpod · Drift (SQLite) · Supabase (Postgres + pgvector, Auth, Ed
 Mở repo bằng Claude Code (hoặc agent khác) và giao từng nhiệm vụ, ví dụ:
 
 > Đọc `docs/AI_GUIDE.md`. Làm nhiệm vụ #1. Tuân thủ mục Quy tắc bắt buộc. Viết test cho từng tiêu chí hoàn thành, chạy toàn bộ test, ghi giả định mới vào `docs/DECISIONS.md`.
+
+## Chạy dự án
+
+Yêu cầu: Flutter 3.50.3, Deno 2, Supabase CLI 3, Docker.
+
+```bash
+# Backend cục bộ
+supabase start                       # Postgres, Auth, Edge Functions tại 127.0.0.1:54321
+supabase test db                     # pgTAP (RLS)
+(cd supabase/functions && deno test --allow-env)
+
+# App
+cd apps/mobile
+cp env/example.json env/dev.json     # điền anon key từ `supabase status`
+flutter pub get
+flutter test
+flutter run --dart-define-from-file=env/dev.json
+```
+
+Cấu trúc:
+
+| Thư mục | Nội dung |
+| --- | --- |
+| `apps/mobile/` | App Flutter (feature-first: `data` / `domain` / `presentation`) |
+| `supabase/migrations/` | Lược đồ SQL, RLS, pgvector |
+| `supabase/functions/` | Edge Functions (Deno/TypeScript) |
+| `supabase/tests/` | Test pgTAP |
+| `scripts/` | Script kiểm tra dùng trong CI |

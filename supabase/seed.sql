@@ -1,0 +1,1 @@
+-- Local development seed. Category templates live in migrations (see task #3).

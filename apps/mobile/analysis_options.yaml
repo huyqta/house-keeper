@@ -1,0 +1,16 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - lib/l10n/app_localizations*.dart
+  errors:
+    # Generated l10n and tests are noisy with docs requirements.
+    public_member_api_docs: ignore
+
+linter:
+  rules:
+    # App code, not a published package.
+    public_member_api_docs: false
