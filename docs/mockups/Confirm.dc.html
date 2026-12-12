@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xác nhận kết quả AI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0F6B5C;text-decoration:none}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:12px;color:#5B635F;font-weight:500}
+.f input{height:44px;box-sizing:border-box;border:1px solid #DDE1DB;border-radius:10px;padding:0 12px;font:500 15px 'Be Vietnam Pro',sans-serif;color:#1B1F1D;background:#FFFFFF}
+.item{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #EEF0EC}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F7F4; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B1F1D; box-sizing: border-box">
+  <div style="padding: 52px 16px 12px; display: flex; align-items: center; justify-content: space-between">
+    <a href="Capture.dc.html" aria-label="Quay lại" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F1D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <h1 style="margin: 0; font-size: 17px; font-weight: 600">Kiểm tra lại</h1>
+    <span style="width: 44px; text-align: center; font-size: 13px; color: #5B635F">1 / 3</span>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border-radius: 14px; padding: 10px">
+      <div style="width: 64px; height: 84px; border-radius: 8px; background: #F4F2EC; border: 1px solid #E3E6E1; padding: 8px 7px; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px">
+        <div style="height: 4px; background: #CFD3CC; border-radius: 2px"></div><div style="height: 4px; width: 70%; background: #CFD3CC; border-radius: 2px"></div><div style="height: 4px; background: #CFD3CC; border-radius: 2px"></div><div style="height: 4px; width: 60%; background: #CFD3CC; border-radius: 2px"></div><div style="height: 4px; background: #CFD3CC; border-radius: 2px"></div>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+        <span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; background: #E3F1EE; color: #0A4F44; border-radius: 10px; padding: 3px 8px; font-size: 12px; font-weight: 600">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>AI đã đọc xong</span>
+        <span style="font-size: 14px; font-weight: 600">Hóa đơn bán lẻ</span>
+        <span style="font-size: 12px; color: #5B635F">Chạm vào ảnh để phóng to · 1 trường cần xem lại</span>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div class="f"><label for="amt">Tổng tiền</label><input id="amt" value="1.286.000 ₫" style="font-size: 22px; font-weight: 700; height: 52px"></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div class="f"><label for="seller">Người bán</label><input id="seller" value="Siêu thị Hoa Sen"></div>
+        <div class="f"><label for="date">Ngày</label><input id="date" value="11/12/2026"></div>
+        <div class="f"><label for="cat">Danh mục</label><input id="cat" value="Ăn uống ▾"></div>
+        <div class="f"><label for="who">Người chi</label><input id="who" value="Lan ▾"></div>
+      </div>
+      <div class="f">
+        <label for="pay" style="display: flex; justify-content: space-between"><span>Thanh toán</span><span style="color: #8A5A00; font-weight: 600">AI chưa chắc chắn</span></label>
+        <input id="pay" value="Thẻ ngân hàng ▾" style="background: #FFF4DB; border-color: #E9B44C">
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 4px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Dòng hàng (6)</h2><button style="border: 0; background: none; color: #0F6B5C; font: 500 13px 'Be Vietnam Pro',sans-serif; padding: 0">Xem hết</button></div>
+      <div class="item"><span>Sữa tươi 1L × 4</span><span>148.000</span></div>
+      <div class="item"><span>Gạo ST25 5kg</span><span>195.000</span></div>
+      <div class="item" style="border-bottom: 0"><span>Thịt heo ba chỉ 1kg</span><span>165.000</span></div>
+      <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #0A4F44; padding-top: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Tổng các dòng hàng khớp tổng tiền</div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 30px; background: #FFFFFF; border-top: 1px solid #E3E6E1; display: flex; gap: 10px">
+    <a href="Main.dc.html" style="flex: 1; height: 52px; border-radius: 14px; border: 1px solid #DDE1DB; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #1B1F1D">Bỏ qua</a>
+    <a href="Ledger.dc.html" style="flex: 2; height: 52px; border-radius: 14px; background: #0F6B5C; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Lưu và tiếp (2 còn lại)</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

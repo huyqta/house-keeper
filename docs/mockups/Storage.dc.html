@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chọn kho lưu trữ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0F6B5C;text-decoration:none}
+.opt{display:flex;gap:12px;align-items:flex-start;background:#FFFFFF;border:1px solid #DDE1DB;border-radius:16px;padding:16px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:#0F6B5C;flex-shrink:0}
+.pt{font-size:13px;color:#5B635F;line-height:1.45}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F7F4; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B1F1D; box-sizing: border-box">
+  <div style="padding: 60px 20px 0; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; gap: 6px" aria-label="Bước 3 trên 3">
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #0F6B5C"></div>
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #0F6B5C"></div>
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #0F6B5C"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #5B635F">Bước 3/3 · Chỉ chủ hộ thấy bước này</span>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.3">Lưu ảnh và hóa đơn ở đâu?</h1>
+      <p class="pt" style="margin: 0; font-size: 14px">Cả nhà dùng chung một kho. Mỗi ảnh chỉ được lưu một lần, kể cả khi nhiều người cùng gửi.</p>
+    </div>
+
+    <label class="opt" style="border: 2px solid #0F6B5C; background: #F3FAF8">
+      <input type="radio" name="store" checked>
+      <div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+        <span style="font-size: 16px; font-weight: 600">Google Drive</span>
+        <span class="pt">Dùng dung lượng Google sẵn có. Tệp nằm trong thư mục HouseKeeper, bạn mở xem được bất cứ lúc nào.</span>
+        <span style="display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; background: #E3F1EE; color: #0A4F44; border-radius: 10px; padding: 4px 8px; font-size: 12px; font-weight: 600">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Chỉ truy cập tệp do app tạo</span>
+      </div>
+    </label>
+
+    <label class="opt">
+      <input type="radio" name="store">
+      <div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+        <span style="font-size: 16px; font-weight: 600">Cloudflare R2</span>
+        <span class="pt">Miễn phí 10 GB mỗi tháng, rẻ khi lưu nhiều ảnh. Cần tài khoản Cloudflare và khóa truy cập.</span>
+      </div>
+    </label>
+
+    <p class="pt" style="margin: 0; font-size: 12px">Có thể đổi kho sau trong Cài đặt: app sao chép toàn bộ sang kho mới rồi mới xóa kho cũ.</p>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 30px; display: flex; flex-direction: column; gap: 10px">
+    <a href="Main.dc.html" style="height: 52px; border-radius: 14px; background: #0F6B5C; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 600; color: #FFFFFF">Kết nối Google Drive</a>
+    <a href="Main.dc.html" style="height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #5B635F">Để sau</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

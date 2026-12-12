@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ghi bằng giọng nói</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0F6B5C;text-decoration:none}
+.bar{width:5px;border-radius:3px;background:#0F6B5C}
+.rec{display:flex;align-items:center;gap:12px;border:1px solid #E3E6E1;border-radius:14px;padding:12px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #2B302D; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B1F1D; box-sizing: border-box">
+  <div style="position: absolute; top: 72px; left: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px; color: #E9ECE8">
+    <span style="font-size: 13px; color: #B9BFBA">Gợi ý cách nói</span>
+    <span style="font-size: 15px">"Sáng nay đổ xăng 80 nghìn"</span>
+    <span style="font-size: 15px">"Lan chuyển mẹ 5 triệu hôm thứ Hai"</span>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 640px; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 12px 20px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+    <div style="width: 40px; height: 5px; border-radius: 3px; background: #DDE1DB; align-self: center"></div>
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 18px; font-weight: 700">Đang nghe…</h1>
+      <span style="font-size: 12px; color: #5B635F; background: #EEF0EC; border-radius: 10px; padding: 4px 8px">Tiếng Việt · trên máy</span>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 4px; height: 48px" aria-hidden="true">
+      <div class="bar" style="height: 12px"></div><div class="bar" style="height: 22px"></div><div class="bar" style="height: 36px"></div><div class="bar" style="height: 18px"></div><div class="bar" style="height: 44px"></div><div class="bar" style="height: 28px"></div><div class="bar" style="height: 14px"></div><div class="bar" style="height: 32px"></div><div class="bar" style="height: 40px"></div><div class="bar" style="height: 20px"></div><div class="bar" style="height: 10px"></div><div class="bar" style="height: 26px"></div><div class="bar" style="height: 16px"></div>
+    </div>
+
+    <p style="margin: 0; font-size: 17px; line-height: 1.5">Hôm qua đi chợ hết 350k, đóng tiền học cho bé An 2 triệu<span style="color: #9AA19C">…</span></p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 600; color: #5B635F">AI hiểu thành 2 bản ghi</span>
+      <div class="rec">
+        <div style="width: 36px; height: 36px; border-radius: 10px; background: #E3F1EE; color: #0A4F44; display: flex; align-items: center; justify-content: center; font-weight: 700">Ă</div>
+        <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Đi chợ</span><span style="font-size: 12px; color: #5B635F">Ăn uống · 11/12/2026</span></div>
+        <span style="font-size: 15px; font-weight: 700">350.000 ₫</span>
+      </div>
+      <div class="rec">
+        <div style="width: 36px; height: 36px; border-radius: 10px; background: #DCE0F5; color: #2E3A7A; display: flex; align-items: center; justify-content: center; font-weight: 700">G</div>
+        <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Tiền học – An</span><span style="font-size: 12px; color: #5B635F">Giáo dục · 11/12/2026</span></div>
+        <span style="font-size: 15px; font-weight: 700">2.000.000 ₫</span>
+      </div>
+    </div>
+
+    <div style="flex: 1"></div>
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <a href="Capture.dc.html" style="width: 96px; height: 48px; border-radius: 14px; border: 1px solid #DDE1DB; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #1B1F1D">Hủy</a>
+      <button aria-label="Dừng ghi âm" style="width: 72px; height: 72px; border-radius: 36px; border: 6px solid #CDE7E1; background: #0F6B5C; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <a href="Ledger.dc.html" style="width: 96px; height: 48px; border-radius: 14px; background: #0F6B5C; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Lưu 2</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

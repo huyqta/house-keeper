@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chụp hóa đơn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF;text-decoration:none}
+.chip{border:0;border-radius:16px;padding:7px 12px;font:500 13px 'Be Vietnam Pro',sans-serif;background:rgba(255,255,255,0.12);color:#E9ECE8;white-space:nowrap}
+.line{height:6px;border-radius:3px;background:#D9DCD6}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #111413; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #FFFFFF; box-sizing: border-box">
+  <div style="position: absolute; top: 52px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center">
+    <a href="Main.dc.html" aria-label="Đóng" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    <h1 style="margin: 0; font-size: 16px; font-weight: 600">Chụp hóa đơn</h1>
+    <button aria-label="Bật đèn flash" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: rgba(255,255,255,0.12); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
+  </div>
+
+  <div style="position: absolute; top: 116px; left: 16px; right: 0; display: flex; gap: 8px; overflow: hidden">
+    <button class="chip" style="background: #FFFFFF; color: #111413">Hóa đơn</button>
+    <button class="chip">Chuyển khoản</button>
+    <button class="chip">Đoạn chat</button>
+    <button class="chip">Ảnh gia đình</button>
+  </div>
+
+  <div style="position: absolute; top: 176px; left: 40px; width: 310px; height: 420px">
+    <div style="position: absolute; left: 34px; top: 22px; width: 242px; height: 376px; background: #F4F2EC; border-radius: 4px; transform: rotate(-2deg); padding: 22px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="align-self: center; font-size: 13px; font-weight: 700; color: #3A3F3C">SIÊU THỊ MẪU</div>
+      <div class="line" style="width: 60%; align-self: center"></div>
+      <div style="height: 8px"></div>
+      <div class="line" style="width: 90%"></div><div class="line" style="width: 75%"></div><div class="line" style="width: 85%"></div><div class="line" style="width: 70%"></div><div class="line" style="width: 88%"></div><div class="line" style="width: 64%"></div>
+      <div style="height: 8px"></div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #3A3F3C"><span>TỔNG</span><span>[SỐ TIỀN]</span></div>
+    </div>
+    <div style="position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-left: 4px solid #F2B544; border-top: 4px solid #F2B544; border-top-left-radius: 14px"></div>
+    <div style="position: absolute; right: 0; top: 0; width: 36px; height: 36px; border-right: 4px solid #F2B544; border-top: 4px solid #F2B544; border-top-right-radius: 14px"></div>
+    <div style="position: absolute; left: 0; bottom: 0; width: 36px; height: 36px; border-left: 4px solid #F2B544; border-bottom: 4px solid #F2B544; border-bottom-left-radius: 14px"></div>
+    <div style="position: absolute; right: 0; bottom: 0; width: 36px; height: 36px; border-right: 4px solid #F2B544; border-bottom: 4px solid #F2B544; border-bottom-right-radius: 14px"></div>
+  </div>
+
+  <div style="position: absolute; top: 612px; left: 0; right: 0; display: flex; justify-content: center">
+    <div style="background: rgba(0,0,0,0.55); border-radius: 16px; padding: 8px 14px; font-size: 13px; color: #E9ECE8">Đã nhận diện hóa đơn · giữ yên máy</div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 176px; background: #111413; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 20px; box-sizing: border-box">
+    <div style="display: flex; align-items: center; justify-content: space-between; width: 300px">
+      <button aria-label="Chọn từ thư viện, 2 ảnh trong lô" style="width: 56px; height: 56px; border-radius: 14px; border: 2px solid rgba(255,255,255,0.6); background: #3A3F3C; position: relative; padding: 0">
+        <span style="position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; border-radius: 11px; background: #F2B544; color: #111413; font: 700 12px 'Be Vietnam Pro',sans-serif; display: flex; align-items: center; justify-content: center">2</span>
+      </button>
+      <a href="Confirm.dc.html" aria-label="Chụp" style="width: 76px; height: 76px; border-radius: 38px; border: 4px solid #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 60px; height: 60px; border-radius: 30px; background: #FFFFFF"></span></a>
+      <a href="Voice.dc.html" aria-label="Giữ để ghi bằng giọng nói" style="width: 56px; height: 56px; border-radius: 28px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></a>
+    </div>
+    <div style="display: flex; justify-content: space-between; width: 300px; font-size: 12px; color: #B9BFBA"><span style="width: 56px; text-align: center">Thư viện</span><span>Chụp liên tiếp</span><span style="width: 56px; text-align: center">Nói</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

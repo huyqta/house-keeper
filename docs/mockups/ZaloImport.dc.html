@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhập từ Zalo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0F6B5C;text-decoration:none}
+.tile{position:relative;height:96px;border-radius:10px;overflow:hidden}
+.tag{position:absolute;left:6px;bottom:6px;border-radius:8px;padding:2px 6px;font-size:11px;font-weight:600;background:rgba(255,255,255,0.92);color:#1B1F1D}
+.ck{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:10px;background:#0F6B5C;border:2px solid #FFFFFF;box-sizing:border-box}
+.stat{display:flex;flex-direction:column;gap:2px;background:#FFFFFF;border-radius:12px;padding:10px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F7F4; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B1F1D; box-sizing: border-box">
+  <div style="padding: 52px 16px 8px; display: flex; align-items: center; gap: 4px">
+    <a href="Main.dc.html" aria-label="Quay lại" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1F1D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">Nhập từ Zalo</h1>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Album Zalo trên máy</span><button style="border: 0; background: none; color: #0F6B5C; font: 500 13px 'Be Vietnam Pro',sans-serif; padding: 0">Đổi</button></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #5B635F"><span>Khoảng thời gian</span><span style="color: #1B1F1D">01/2025 – 12/2026</span></div>
+      <div style="height: 6px; border-radius: 3px; background: #EEF0EC"><div style="width: 100%; height: 6px; border-radius: 3px; background: #0F6B5C"></div></div>
+      <span style="font-size: 12px; color: #5B635F">Đã quét 1.240 ảnh · bỏ qua 38 ảnh trùng với kho</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <div class="stat"><span style="font-size: 17px; font-weight: 700">86</span><span style="font-size: 11px; color: #5B635F">Hóa đơn</span></div>
+      <div class="stat"><span style="font-size: 17px; font-weight: 700">41</span><span style="font-size: 11px; color: #5B635F">Chuyển khoản</span></div>
+      <div class="stat"><span style="font-size: 17px; font-weight: 700">212</span><span style="font-size: 11px; color: #5B635F">Ảnh gia đình</span></div>
+      <div class="stat"><span style="font-size: 17px; font-weight: 700; color: #5B635F">863</span><span style="font-size: 11px; color: #5B635F">Bỏ qua</span></div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Chờ duyệt</h2><button style="border: 0; background: none; color: #0F6B5C; font: 500 13px 'Be Vietnam Pro',sans-serif; padding: 0">Chọn tất cả</button></div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div class="tile" style="background: #ECE9E1"><span class="ck"></span><span class="tag">1.180.000 ₫</span></div>
+      <div class="tile" style="background: #DCE6F3"><span class="ck"></span><span class="tag">CK 5.000.000 ₫</span></div>
+      <div class="tile" style="background: #ECE9E1"><span class="ck"></span><span class="tag">286.000 ₫</span></div>
+      <div class="tile" style="background: #E6E0D2"><span class="ck"></span><span class="tag" style="background: #FFF4DB">? Chưa rõ số tiền</span></div>
+      <div class="tile" style="background: #E9EEF0"><span class="ck"></span><span class="tag">Đoạn chat · 2 khoản</span></div>
+      <div class="tile" style="background: #DCE6F3"><span class="ck"></span><span class="tag">CK 1.500.000 ₫</span></div>
+    </div>
+
+    <div style="display: flex; gap: 10px; align-items: flex-start; background: #E3F1EE; border-radius: 12px; padding: 12px; font-size: 13px; line-height: 1.45; color: #0A4F44">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"/></svg>
+      <span>Cách khác: trong Zalo, chọn ảnh hoặc tin nhắn → Chia sẻ → HouseKeeper.</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 30px; background: #FFFFFF; border-top: 1px solid #E3E6E1">
+    <a href="Confirm.dc.html" style="height: 52px; border-radius: 14px; background: #0F6B5C; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">Duyệt 127 bản ghi</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
