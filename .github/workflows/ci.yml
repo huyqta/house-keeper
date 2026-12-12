@@ -61,10 +61,21 @@ jobs:
       - run: deno lint
       - run: deno test --allow-env
 
+  database:
+    name: Migrations + pgTAP (RLS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase db start
+      - run: supabase test db
+
   build-android:
     name: Build APK (unsigned)
     if: github.ref == 'refs/heads/main'
-    needs: [secrets, mobile, functions]
+    needs: [secrets, mobile, functions, database]
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -89,7 +100,7 @@ jobs:
   build-ios:
     name: Build IPA (no codesign)
     if: github.ref == 'refs/heads/main'
-    needs: [secrets, mobile, functions]
+    needs: [secrets, mobile, functions, database]
     runs-on: macos-latest
     defaults:
       run:

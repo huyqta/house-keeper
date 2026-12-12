@@ -12,6 +12,22 @@ Ghi mỗi quyết định kỹ thuật hoặc giả định mới theo mẫu dư
 - Hệ quả: ảnh hưởng tới phần nào
 ```
 
+## 2026-12-12 – Nhiệm vụ #3: lược đồ, RLS, pgvector
+- Bối cảnh: dựng 11 bảng trong DESIGN.md kèm RLS theo `household_id`.
+- Quyết định:
+  - Mọi bảng (kể cả bảng con `entry_assets`, `line_items`, `embeddings`, `entry_tags`) có cột `household_id`, `updated_at` (trigger tự cập nhật) và `deleted_at` (xóa mềm). Bảng con có khóa ngoại kép `(parent_id, household_id)` → không thể gắn dữ liệu sang hộ khác dù RLS cho phép ghi.
+  - Policy dùng hàm `SECURITY DEFINER` trong schema `private` (không lộ qua API): `private.my_household_ids()` / `my_owned_household_ids()`, tránh đệ quy RLS trên `members` và chỉ chạy một lần mỗi câu lệnh.
+  - Quyền: thành viên đọc/ghi dữ liệu hộ mình; xóa cứng chỉ Chủ hộ (thành viên xóa mềm bằng `deleted_at`); mời/xóa thành viên và đổi tên hộ chỉ Chủ hộ. Hộ được tạo qua RPC ở nhiệm vụ #4 nên chưa có policy INSERT cho `households`.
+  - `households.storage_config` không cấp quyền SELECT cho client (quyền theo cột); `storage_provider` chỉ server đổi. `assets.status`/`provider_ref`, `embeddings`, `ai_usage` chỉ Edge Functions ghi.
+  - Thu hồi `TRUNCATE`/`TRIGGER`/`REFERENCES` của `anon`/`authenticated` (TRUNCATE bỏ qua RLS), kể cả cho bảng tạo sau này.
+  - Ràng buộc DB cho quy tắc bắt buộc: `amount >= 0` (dấu do `type`), `account_last4 ~ '^[0-9]{4}$'`, `UNIQUE(household_id, sha256)`, `entries.status` mặc định `pending_review`.
+  - Thêm cột ngoài DESIGN: `categories.type` (chi/thu), `categories.position`, `assets.status` (`pending`/`ready` cho `/assets-complete`), `transactions.account_last4`, bảng `ai_usage` (AI_GUIDE "Kiểm soát chi phí"). Một tài khoản chỉ thuộc một hộ (unique index một phần trên `members.user_id`).
+  - 13 danh mục mặc định tiếng Việt (Ăn uống, Đi chợ, Giáo dục, Đi lại, Điện, nước, internet, …, Lương, Thu nhập khác) được trigger tạo khi có hộ mới. Tên danh mục là dữ liệu người dùng sửa được, không phải chuỗi giao diện nên không nằm trong `.arb`.
+  - `embeddings.embedding vector(768)` + index HNSW `vector_cosine_ops`; đổi chiều vector khi chốt `GEMINI_MODEL_EMBED` thì thêm migration mới.
+  - Postgres 17 chưa có `uuidv7()`; mặc định `gen_random_uuid()`, app gửi UUID v7 tự sinh (nhiệm vụ #5).
+- Phương án đã cân nhắc: policy gọi `exists(select … from members)` trực tiếp (đệ quy RLS, chậm hơn).
+- Hệ quả: pgTAP `supabase/tests/database/rls_isolation.test.sql` (45 kiểm tra) chạy trong CI; đã thử nới một policy để xác nhận test bắt được lỗi.
+
 ## 2026-12-12 – Nhiệm vụ #2: theme, widget dùng chung, điều hướng
 - Bối cảnh: dựng design system và khung điều hướng theo mockup.
 - Quyết định:
