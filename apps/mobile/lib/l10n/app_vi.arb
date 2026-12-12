@@ -1,5 +1,30 @@
 {
   "@@locale": "vi",
   "appTitle": "HouseKeeper",
-  "@appTitle": {"description": "Tên ứng dụng"}
+  "@appTitle": {"description": "Tên ứng dụng"},
+
+  "navHome": "Tổng quan",
+  "navLedger": "Sổ ghi",
+  "navAsk": "Hỏi AI",
+  "navMore": "Thêm",
+  "navCapture": "Chụp hóa đơn",
+  "@navCapture": {"description": "Nhãn trợ năng cho nút Chụp giữa thanh điều hướng"},
+
+  "aiUncertain": "AI chưa chắc chắn",
+  "@aiUncertain": {"description": "Nhãn bên phải ô nhập khi độ tin cậy < 0,8"},
+
+  "pendingCount": "{count} bản ghi chờ duyệt",
+  "@pendingCount": {"placeholders": {"count": {"type": "int"}}},
+  "pendingSubtitle": "AI đã đọc xong {count} hóa đơn mới",
+  "@pendingSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "pendingBannerSemantics": "Mở hàng chờ duyệt",
+
+  "budgetProgressSemantics": "Đã dùng {percent}% ngân sách",
+  "@budgetProgressSemantics": {"placeholders": {"percent": {"type": "int"}}},
+
+  "back": "Quay lại",
+  "close": "Đóng",
+  "captureTitle": "Chụp",
+  "comingSoon": "Màn hình này sẽ có trong bản tới.",
+  "@comingSoon": {"description": "Trạng thái tạm cho màn chưa triển khai"}
 }

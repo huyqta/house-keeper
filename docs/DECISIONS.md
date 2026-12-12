@@ -12,6 +12,20 @@ Ghi mỗi quyết định kỹ thuật hoặc giả định mới theo mẫu dư
 - Hệ quả: ảnh hưởng tới phần nào
 ```
 
+## 2026-12-12 – Nhiệm vụ #2: theme, widget dùng chung, điều hướng
+- Bối cảnh: dựng design system và khung điều hướng theo mockup.
+- Quyết định:
+  - Golden test dùng `matchesGoldenFile` có sẵn của `flutter_test` thay cho `golden_toolkit` (gói đã ngừng phát triển). `test/flutter_test_config.dart` nạp font thật từ FontManifest, làm cùng việc `loadAppFonts()` của golden_toolkit. Golden được sinh trên Linux; CI cũng chạy Ubuntu. Khi đổi UI có chủ đích: `flutter test --update-goldens`.
+  - Font Be Vietnam Pro (OFL) nhúng trong `assets/fonts/` để chạy ngoại tuyến; chưa cần gói `google_fonts`.
+  - Màu đi qua `ThemeExtension` `HkColors` (`context.hk`); `AppPalette` chỉ dùng trong theme. Thêm 3 token có trong mockup nhưng thiếu trong bảng AI_GUIDE: `outline` #E3E6E1 (viền thanh điều hướng), `onPrimaryMuted` #CDE7E1 (chữ trên thẻ tổng chi), `attentionBannerBorder` #F2D49A (viền banner chờ duyệt).
+  - Icon dùng bộ Material Icons gần nhất với SVG trong mockup; chưa cần gói icon riêng.
+  - `Money` là extension type bọc `int` (không cấp phát thêm, không nhận `double`). `MoneyFormat.parse` hiểu: nhóm nghìn bằng dấu chấm, `k`/`nghìn`/`ngàn`, `tr`/`triệu`/`củ`/`lít` (= 1 triệu), `xị` (= 100 nghìn), `trăm`, `tỷ`, `rưỡi`, đuôi số (`2tr5`, `1 triệu 2`) và số thập phân trước đơn vị (`1,5 triệu`). Dấu `.`/`,` theo sau đúng 3 chữ số luôn là dấu nhóm nghìn (`1.200k` = 1.200.000).
+  - Kiểm tra tương phản bằng phép tính WCAG trên các cặp token (test `contrast_test.dart`), không dùng `textContrastGuideline` vì guideline này lấy mẫu pixel cả vùng icon nên báo sai.
+  - Cỡ chữ hệ thống bị kẹp tối đa 1,3× trong `MaterialApp.builder`.
+  - `riverpod_generator` + `build_runner` sẽ thêm khi có `AsyncNotifier` đầu tiên (nhiệm vụ #4/#5). `HkChatBubble`/`HkAnswerCard` làm cùng nhiệm vụ #12.
+- Phương án đã cân nhắc: `alchemist` cho golden (thêm phụ thuộc ngoài danh sách, chưa cần).
+- Hệ quả: golden đã đối chiếu thủ công với ảnh chụp mockup (Main, Ledger, Confirm) bằng Playwright.
+
 ## 2026-12-12 – Nhiệm vụ #1: khung monorepo và CI
 - Bối cảnh: dựng repo trống thành monorepo chạy được.
 - Quyết định:
