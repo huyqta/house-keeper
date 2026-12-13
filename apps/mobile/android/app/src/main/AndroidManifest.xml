@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Gemini API (đọc hóa đơn). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="HouseKeeper"
         android:name="${applicationName}"

@@ -70,6 +70,14 @@ class Entries extends Table with SyncColumns {
       text().withDefault(const Constant('pending_review'))();
   TextColumn get createdBy => text().nullable()();
 
+  /// AI extraction (v3). Same columns as the server; `ai_raw` is JSON text.
+  TextColumn get aiModel => text().nullable()();
+  RealColumn get aiConfidence => real().nullable()();
+  TextColumn get aiRaw => text().nullable()();
+
+  /// Device-only: `queued` | `done` | `failed` (null = not from AI).
+  TextColumn get aiState => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -144,4 +152,57 @@ class LocalSessions extends Table {
 
   @override
   Set<Column<Object>> get primaryKey => {accountId};
+}
+
+/// A photo stored once per household (AI_GUIDE rule 3), kept in the app's
+/// documents folder until sync uploads it.
+@DataClassName('AssetRow')
+class Assets extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get householdId => text().references(Households, #id)();
+
+  /// Hex SHA-256 of the prepared (EXIF-free, ≤ 2048 px) JPEG.
+  TextColumn get sha256 => text()();
+  TextColumn get mime => text()();
+  IntColumn get bytes => integer()();
+  IntColumn get width => integer().nullable()();
+  IntColumn get height => integer().nullable()();
+
+  /// Device-only: file name inside the app's `assets/` folder.
+  TextColumn get localPath => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {householdId, sha256},
+  ];
+}
+
+@DataClassName('EntryAssetRow')
+class EntryAssets extends Table with SyncColumns {
+  TextColumn get entryId => text().references(Entries, #id)();
+  TextColumn get assetId => text().references(Assets, #id)();
+  TextColumn get householdId => text().references(Households, #id)();
+  IntColumn get position => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {entryId, assetId};
+}
+
+/// Receipt lines read by AI. Money is integer VND.
+@DataClassName('LineItemRow')
+class LineItems extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get householdId => text().references(Households, #id)();
+  TextColumn get transactionId => text().references(Transactions, #id)();
+  TextColumn get name => text()();
+  RealColumn get qty => real().nullable()();
+  IntColumn get unitPrice => integer().nullable()();
+  IntColumn get total => integer().nullable()();
+  IntColumn get position => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
 }

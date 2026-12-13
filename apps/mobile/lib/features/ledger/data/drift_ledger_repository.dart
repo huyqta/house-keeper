@@ -1,7 +1,6 @@
-import 'dart:convert';
-
 import 'package:drift/drift.dart';
 import 'package:housekeeper/core/db/app_database.dart';
+import 'package:housekeeper/core/db/outbox.dart';
 import 'package:housekeeper/core/theme/app_colors.dart';
 import 'package:housekeeper/core/utils/date_vi.dart';
 import 'package:housekeeper/core/utils/money.dart';
@@ -128,6 +127,7 @@ class DriftLedgerRepository implements LedgerRepository {
            WHERE household_id = ?1 AND deleted_at IS NULL AND status = 'pending_review') AS pending
       FROM transactions t
       JOIN entries e ON e.id = t.entry_id AND e.deleted_at IS NULL
+        AND e.status = 'confirmed'
       WHERE t.household_id = ?1 AND t.deleted_at IS NULL
         AND t.paid_on >= ?2 AND t.paid_on < ?3
       ''',
@@ -155,6 +155,7 @@ class DriftLedgerRepository implements LedgerRepository {
       SELECT c.*, SUM(t.amount) AS spent
       FROM transactions t
       JOIN entries e ON e.id = t.entry_id AND e.deleted_at IS NULL
+        AND e.status = 'confirmed'
       JOIN categories c ON c.id = t.category_id
       WHERE t.household_id = ?1 AND t.deleted_at IS NULL AND t.type = 'expense'
         AND t.paid_on >= ?2 AND t.paid_on < ?3
@@ -331,23 +332,12 @@ class DriftLedgerRepository implements LedgerRepository {
     Map<String, Expression<Object>> columns, {
     String op = 'upsert',
     String keyColumn = 'id',
-  }) {
-    final payload = <String, Object?>{keyColumn: entityId};
-    for (final MapEntry(:key, :value) in columns.entries) {
-      if (value is Variable) {
-        final v = value.value;
-        payload[key] = v is DateTime ? v.toUtc().toIso8601String() : v;
-      }
-    }
-    return _db
-        .into(_db.outbox)
-        .insert(
-          OutboxCompanion.insert(
-            op: op,
-            entity: entity,
-            entityId: entityId,
-            payload: jsonEncode(payload),
-          ),
-        );
-  }
+  }) => enqueueOutbox(
+    _db,
+    entity,
+    entityId,
+    columns,
+    op: op,
+    keyColumn: keyColumn,
+  );
 }

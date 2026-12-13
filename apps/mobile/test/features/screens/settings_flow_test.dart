@@ -65,6 +65,10 @@ void main() {
       ),
     );
     expect(tile.enabled, isFalse);
+    await tester.scrollUntilVisible(
+      find.textContaining('Dữ liệu và tài khoản'),
+      200,
+    );
     expect(
       find.textContaining('Dữ liệu và tài khoản đang được lưu trên máy này'),
       findsOneWidget,

@@ -213,7 +213,12 @@ class _EntryList extends StatelessWidget {
           initial: e.category?.initial ?? e.title.characters.first,
           pending: e.isPending,
           showDivider: !last,
-          onTap: () => context.push(Routes.entry(e.id)),
+          // AI suggestions open the review page until the user saves them.
+          onTap: () => context.push(
+            e.isPending && e.source == EntrySource.camera
+                ? Routes.review([e.id])
+                : Routes.entry(e.id),
+          ),
         ),
       );
     }

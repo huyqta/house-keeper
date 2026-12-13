@@ -26,6 +26,8 @@ void main() {
     await tester.pumpHouseKeeper();
     await tester.tap(find.bySemanticsLabel('Thêm bản ghi'));
     await tester.settleDb();
+    await tester.tap(find.byKey(const Key('capture-manual')));
+    await tester.settleDb();
 
     await tester.enterText(find.byKey(const Key('entry-amount')), '350k');
     await tester.pump();
@@ -52,6 +54,8 @@ void main() {
     await tester.pumpHouseKeeper();
     await tester.tap(find.bySemanticsLabel('Thêm bản ghi'));
     await tester.settleDb();
+    await tester.tap(find.byKey(const Key('capture-manual')));
+    await tester.settleDb();
     await tester.enterText(find.byKey(const Key('entry-amount')), 'abc');
     await tester.tap(find.text('Lưu'));
     await tester.settleDb();
@@ -65,6 +69,8 @@ void main() {
   ) async {
     await tester.pumpHouseKeeper();
     await tester.tap(find.bySemanticsLabel('Thêm bản ghi'));
+    await tester.settleDb();
+    await tester.tap(find.byKey(const Key('capture-manual')));
     await tester.settleDb();
     await tester.tap(find.text('Khoản thu'));
     await tester.pump();

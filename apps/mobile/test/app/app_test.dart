@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:housekeeper/core/widgets/hk_bottom_nav.dart';
+import 'package:housekeeper/features/capture/presentation/capture_screen.dart';
 import 'package:housekeeper/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:housekeeper/features/ledger/presentation/entry_form_screen.dart';
 import 'package:housekeeper/features/ledger/presentation/ledger_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -34,17 +36,31 @@ void main() {
     expect(find.byType(LedgerScreen), findsNothing);
   });
 
-  testWidgets('centre button opens the entry form above the shell', (
+  testWidgets('centre button opens the camera page above the shell', (
     tester,
   ) async {
     await tester.pumpHouseKeeper();
     await tester.tap(find.bySemanticsLabel('Thêm bản ghi'));
     await tester.settleDb();
-    expect(find.byType(EntryFormScreen), findsOneWidget);
+    expect(find.byType(CaptureScreen), findsOneWidget);
     expect(find.byType(HkBottomNav), findsNothing);
+    await tester.tap(find.byTooltip('Đóng'));
+    await tester.settleDb();
+    expect(find.byType(CaptureScreen), findsNothing);
+  });
+
+  testWidgets('"Nhập tay" swaps the camera page for the entry form', (
+    tester,
+  ) async {
+    await tester.pumpHouseKeeper();
+    await tester.tap(find.bySemanticsLabel('Thêm bản ghi'));
+    await tester.settleDb();
+    await tester.tap(find.byKey(const Key('capture-manual')));
+    await tester.settleDb();
+    expect(find.byType(EntryFormScreen), findsOneWidget);
     await tester.tap(find.byTooltip('Quay lại'));
     await tester.settleDb();
-    expect(find.byType(EntryFormScreen), findsNothing);
+    expect(find.byType(DashboardScreen), findsOneWidget);
   });
 
   testWidgets('does not overflow at 1.3× text scale', (tester) async {

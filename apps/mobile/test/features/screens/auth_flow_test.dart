@@ -58,7 +58,9 @@ Future<void> _logout(WidgetTester tester) async {
     find.descendant(of: find.byType(HkBottomNav), matching: find.text('Thêm')),
   );
   await tester.settleDb();
-  await tester.ensureVisible(find.byKey(const Key('logout')));
+  // Scroll the button clear of the bottom navigation bar.
+  await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('logout')));
   await tester.pumpAndSettle();
   await tester.tap(find.widgetWithText(TextButton, 'Đăng xuất'));
@@ -109,7 +111,9 @@ void main() {
     await tester.settleDb();
     expect(find.text('Đang đăng nhập: $testUsername'), findsOneWidget);
 
-    await tester.ensureVisible(find.byKey(const Key('logout')));
+    // Scroll the button clear of the bottom navigation bar.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('logout')));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Đăng xuất'));

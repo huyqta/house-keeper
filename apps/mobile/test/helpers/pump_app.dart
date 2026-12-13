@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +9,12 @@ import 'package:housekeeper/app/providers.dart';
 import 'package:housekeeper/core/db/app_database.dart';
 import 'package:housekeeper/core/theme/app_theme.dart';
 import 'package:housekeeper/core/utils/password_hasher.dart';
+import 'package:housekeeper/features/ai_settings/data/ai_settings.dart';
+import 'package:housekeeper/features/capture/data/gemini_client.dart';
+import 'package:housekeeper/features/capture/data/image_prep.dart';
+import 'package:housekeeper/features/capture/data/photo_files.dart';
+import 'package:housekeeper/features/capture/presentation/capture_providers.dart';
+import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
 
 /// Sign-in state the app starts in.
@@ -26,6 +34,45 @@ const testPassword = 'matkhau123';
 
 /// Few iterations and no isolate: isolates need real async.
 const fastHasher = PasswordHasher(iterations: 2, useIsolate: false);
+
+/// A saved Gemini key + model, for `secrets:`.
+const geminiReady = {
+  'gemini_api_key': 'test-key-1234',
+  'gemini_model': 'gemini-test-flash',
+};
+
+/// Default Gemini transport in screen tests: no network.
+Future<HttpResult> offlineGemini(
+  String method,
+  Uri url,
+  Map<String, String> headers,
+  String? body,
+) async => throw const SocketException('offline in tests');
+
+/// Small distinct JPEGs, like photos from the camera.
+Uint8List testPhoto([int shade = 200]) => img.encodeJpg(
+  img.Image(width: 60, height: 80)..clear(img.ColorRgb8(shade, shade, 180)),
+);
+
+/// Returns queued photos instead of opening the camera or gallery.
+class FakePhotoPicker implements PhotoPicker {
+  new({List<Uint8List>? camera, List<Uint8List>? gallery})
+    : cameraPhotos = camera ?? [testPhoto()],
+      galleryPhotos = gallery ?? [testPhoto(120), testPhoto(60)];
+
+  final List<Uint8List> cameraPhotos;
+  final List<Uint8List> galleryPhotos;
+  int cameraCalls = 0;
+
+  @override
+  Future<List<Uint8List>> camera() async {
+    cameraCalls++;
+    return cameraPhotos;
+  }
+
+  @override
+  Future<List<Uint8List>> gallery() async => galleryPhotos;
+}
 
 /// Fixed "now" for screen tests: 12/12/2026 19:00 (matches the mockups).
 final testNow = DateTime(2026, 12, 12, 19);
@@ -60,12 +107,18 @@ extension PumpApp on WidgetTester {
     Future<void> Function(ProviderContainer c)? seed,
     AuthSeed auth = AuthSeed.signedIn,
     double dpr = 2,
+    Map<String, String>? secrets,
+    PhotoPicker? picker,
+    HttpTransport? gemini,
   }) async {
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     view
       ..physicalSize = const Size(390, 844) * dpr
       ..devicePixelRatio = dpr;
     addTearDown(view.reset);
+
+    final photoDir = Directory.systemTemp.createTempSync('hk_photos');
+    addTearDown(() => photoDir.deleteSync(recursive: true));
 
     // Synchronous stream teardown avoids pending timers in widget tests.
     final db = AppDatabase(
@@ -79,6 +132,13 @@ extension PumpApp on WidgetTester {
         databaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => testNow),
         passwordHasherProvider.overrideWithValue(fastHasher),
+        secretStoreProvider.overrideWithValue(MemorySecretStore(secrets)),
+        photoFilesProvider.overrideWithValue(PhotoFiles(() async => photoDir)),
+        imagePrepProvider.overrideWithValue((b) async => prepareImage(b)),
+        photoPickerProvider.overrideWithValue(picker ?? FakePhotoPicker()),
+        geminiClientProvider.overrideWithValue(
+          GeminiClient(transport: gemini ?? offlineGemini),
+        ),
       ],
     );
     // The in-memory database is not closed: closing it from a widget test

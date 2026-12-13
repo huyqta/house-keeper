@@ -2,7 +2,7 @@
 
 Ứng dụng mobile (Android + iOS) giúp gia đình quản lý thu chi: chụp hóa đơn, nhập bằng giọng nói hoặc văn bản, để Gemini AI trích xuất thông tin và trả lời câu hỏi bằng tiếng Việt. Ảnh và tệp được lưu ở một kho duy nhất do gia đình chọn (Google Drive hoặc Cloudflare R2), mỗi tệp chỉ lưu một lần.
 
-> Trạng thái: Giai đoạn 0 xong; đã có bản chạy ngoại tuyến (nhập thu/chi, Sổ ghi, Tổng quan, ngân sách), dữ liệu lưu trên máy, đăng nhập bằng tên đăng nhập + mật khẩu lưu trên máy (chưa có Google/Apple).
+> Trạng thái: Giai đoạn 0 xong; đã có bản chạy ngoại tuyến (nhập thu/chi, Sổ ghi, Tổng quan, ngân sách), dữ liệu lưu trên máy, đăng nhập bằng tên đăng nhập + mật khẩu lưu trên máy (chưa có Google/Apple). Chụp hóa đơn để Gemini đọc: dán khóa Gemini của bạn (lấy miễn phí ở [aistudio.google.com/apikey](https://aistudio.google.com/apikey)) vào Thêm → Đọc hóa đơn bằng AI; khóa chỉ lưu trong máy (xem `docs/DECISIONS.md`).
 >
 > Tải bản thử nghiệm: [Releases → bản mới nhất](../../releases/latest). Trên Android, mở `https://github.com/huyqta/house-keeper/releases/latest/download/HouseKeeper.apk` ngay trên điện thoại để cài, hoặc thêm repo vào [Obtainium](https://github.com/ImranR98/Obtainium) để tự nhận bản mới. `HouseKeeper-unsigned.ipa` cho iOS cần ký lại trước khi cài.
 

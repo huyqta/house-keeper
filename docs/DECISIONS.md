@@ -12,6 +12,24 @@ Ghi mỗi quyết định kỹ thuật hoặc giả định mới theo mẫu dư
 - Hệ quả: ảnh hưởng tới phần nào
 ```
 
+## 2026-12-13 – Chụp hóa đơn, đọc bằng Gemini ngay trong app (khóa do người dùng nhập)
+- Bối cảnh: chủ dự án muốn chụp hóa đơn trong app, để AI đọc rồi lưu vào sổ, chưa cần server. Bot Zalo bị gác lại vì cần server nhận webhook. Chủ dự án chọn: app gọi thẳng Gemini, khóa API do người dùng tự nhập (BYOK), dữ liệu lưu SQLite trên máy.
+- Quyết định:
+  - **Lệch quy tắc 1 ("không có bí mật trong app") có chủ đích.** Mã nguồn và bản build vẫn không chứa khóa nào; người dùng dán khóa của chính họ (aistudio.google.com/apikey) ở Thêm → Đọc hóa đơn bằng AI. Khóa nằm trong `flutter_secure_storage` (Keychain / Keystore), chỉ gửi trong header `x-goog-api-key` tới `generativelanguage.googleapis.com/v1beta`, không nằm trong URL, log, DB hay outbox. `scripts/check_no_secrets.sh` vẫn chạy trong CI.
+  - **Tên model không viết cứng** (thay cho "tên model nằm trong biến môi trường server"): khi lưu khóa, app gọi `models.list`, lọc model hỗ trợ `generateContent`, chọn `gemini-<số>-flash` ổn định mới nhất; người dùng đổi được trong danh sách. Model dùng cho mỗi bản ghi lưu ở `entries.ai_model`.
+  - Lời gọi giống Edge Function `/extract` trong AI_GUIDE: system prompt tiếng Việt, ảnh inline, `responseSchema` có enum danh mục của hộ, temperature 0; output hỏng thì thử lại một lần. Kiểm tra sau khi đọc: tổng dòng hàng lệch tổng tiền > 1 % → độ tin cậy 0,5; ngày ở tương lai hoặc trước 2015 → 0,4; danh mục / phương thức thanh toán lạ bị bỏ; số tài khoản chỉ giữ 4 số cuối. Trường dưới 0,8 tô vàng "AI chưa chắc chắn".
+  - Kết quả AI luôn `pending_review`; chỉ nút Lưu đổi sang `confirmed`. Tổng chi/thu và chi theo danh mục trên Tổng quan giờ chỉ tính bản ghi `confirmed` (trước đây chưa có bản ghi chờ duyệt nên không cần lọc). Tổng dòng hàng do SQL tính.
+  - Ảnh: `image_picker` (máy ảnh hệ thống, thư viện tối đa 10 ảnh, `requestFullMetadata: false`) → `prepareImage` trong isolate: xoay theo EXIF, xóa toàn bộ EXIF/GPS, cạnh dài ≤ 2048 px, JPEG 85, SHA-256. Lưu ở `<thư mục tài liệu app>/assets/<sha256>.jpg`. Cùng SHA-256 trong hộ → không tạo bản ghi mới, báo "ảnh này đã có".
+  - Lược đồ Drift v3: `entries` thêm `ai_model`, `ai_confidence`, `ai_raw`, `ai_state` (queued/done/failed, chỉ dùng trên máy, không đưa vào outbox); bảng mới `assets`, `entry_assets`, `line_items` theo DESIGN §11. Migration v1/v2 → v3 kiểm bằng `SchemaVerifier`. Outbox ghi thêm `asset_upload` để khi có kho lưu trữ sẽ tải lên.
+  - Hàng đợi phân tích chạy khi mở app, khi chụp xong và khi lưu khóa; chụp lúc không có mạng hoặc chưa có khóa thì ảnh vẫn được lưu và đọc sau. Khóa sai / hết hạn mức / mất mạng thì dừng cả hàng đợi, các lỗi khác chỉ đánh dấu ảnh đó.
+  - Nút giữa thanh điều hướng mở `/capture`; nhập tay chuyển thành nút "Nhập tay" trên màn Chụp. Chạm bản ghi chờ duyệt có ảnh trong Sổ ghi mở `/review`.
+  - Thư viện thêm: `image_picker`, `image`, `crypto`, `flutter_secure_storage` (trong danh sách cho phép); `path_provider` và `path` (ngoài danh sách, chỉ để lấy thư mục tài liệu của app và nối đường dẫn; đều là gói chính thức của nhóm Flutter/Dart, `drift` đã kéo chúng vào gián tiếp). Gọi HTTP bằng `dart:io` `HttpClient`, không thêm gói `http`.
+- Phương án đã cân nhắc: Edge Function `/extract` giữ khóa ở server (đúng quy tắc 1, nhưng cần Supabase chạy thật — để dành cho nhiệm vụ #4/#9); bot Zalo (cần server); gói `camera` + `google_mlkit_document_scanner` với khung ngắm trong app (để sau: thêm mã native và quyền, chưa cần cho bản thử); `google_generative_ai` SDK (ngừng phát triển, ngoài danh sách); pHash chống ảnh gần giống (chưa làm, chỉ chống trùng tuyệt đối bằng SHA-256).
+- Hệ quả:
+  - Ảnh hóa đơn được gửi tới Google theo điều khoản của khóa người dùng (bậc miễn phí có thể dùng dữ liệu để cải thiện sản phẩm); màn cài đặt ghi rõ điều này.
+  - Ai cầm được máy đã mở khóa vẫn dùng được khóa qua app; khóa không xem lại được (chỉ hiện 4 ký tự cuối).
+  - Khi có server (nhiệm vụ #9): chuyển lời gọi sang `/extract`, xóa khóa khỏi máy, bỏ màn cài đặt khóa; định dạng `ai_raw` và bảng đã giống DESIGN nên không cần đổi dữ liệu.
+
 ## 2026-12-13 – Khóa ký APK cố định và mỗi bản build một release
 - Bối cảnh: chủ dự án muốn cài và cập nhật APK thẳng trên điện thoại. APK cũ ký bằng khóa debug do máy CI tạo mới mỗi lần, nên Android từ chối cài đè; gỡ ra cài lại thì mất dữ liệu (dữ liệu chỉ nằm trên máy). Release `dev-latest` bị tạo lại với cùng tag nên công cụ kiểm tra cập nhật không thấy bản mới.
 - Quyết định:

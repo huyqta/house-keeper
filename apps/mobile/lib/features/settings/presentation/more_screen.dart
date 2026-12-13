@@ -6,6 +6,8 @@ import 'package:housekeeper/core/theme/app_colors.dart';
 import 'package:housekeeper/core/theme/app_spacing.dart';
 import 'package:housekeeper/core/theme/app_text_styles.dart';
 import 'package:housekeeper/core/widgets/hk_async_view.dart';
+import 'package:housekeeper/features/ai_settings/data/ai_settings.dart';
+import 'package:housekeeper/features/capture/presentation/capture_providers.dart';
 import 'package:housekeeper/features/household/domain/household.dart';
 import 'package:housekeeper/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -84,6 +86,17 @@ class MoreScreen extends ConsumerWidget {
                   l10n.moreCategories,
                   subtitle: '',
                   onTap: () => context.push(Routes.categories),
+                ),
+                item(
+                  Icons.auto_awesome_outlined,
+                  l10n.moreAi,
+                  subtitle: switch (ref.watch(aiSettingsProvider).value) {
+                    AiSettings(isReady: true, :final model?) => l10n.moreAiOn(
+                      model,
+                    ),
+                    _ => l10n.moreAiOff,
+                  },
+                  onTap: () => context.push(Routes.aiSettings),
                 ),
               ],
             ),

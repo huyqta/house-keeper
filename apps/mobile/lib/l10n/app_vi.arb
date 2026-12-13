@@ -309,5 +309,136 @@
   },
   "logout": "Đăng xuất",
   "logoutConfirmTitle": "Đăng xuất khỏi máy này?",
-  "logoutConfirmBody": "Dữ liệu vẫn nằm trên máy. Lần sau cần nhập lại mật khẩu."
+  "logoutConfirmBody": "Dữ liệu vẫn nằm trên máy. Lần sau cần nhập lại mật khẩu.",
+  "captureTitle": "Chụp hóa đơn",
+  "captureKindReceipt": "Hóa đơn",
+  "captureKindTransfer": "Chuyển khoản",
+  "captureHint": "Đặt cả tờ hóa đơn trong khung, đủ sáng, không bị lóa",
+  "captureShutter": "Chụp",
+  "captureGallery": "Thư viện",
+  "captureManual": "Nhập tay",
+  "captureProcessing": "Đang xử lý ảnh…",
+  "captureNoKey": "Chưa có khóa Gemini. Ảnh vẫn được lưu và AI sẽ đọc khi bạn thêm khóa.",
+  "captureAddKey": "Thêm khóa",
+  "captureDuplicate": "Ảnh này đã có trong sổ",
+  "captureUnreadable": "Không mở được ảnh này",
+  "reviewTitle": "Kiểm tra lại",
+  "reviewProgress": "{current} / {total}",
+  "@reviewProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewAiDone": "AI đã đọc xong",
+  "reviewAiQueued": "AI đang đọc…",
+  "reviewAiWaitingKey": "Chờ khóa Gemini",
+  "reviewAiFailed": "AI chưa đọc được",
+  "reviewZoomHint": "Chạm vào ảnh để phóng to",
+  "reviewUnsure": "{count} trường cần xem lại",
+  "@reviewUnsure": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewAllSure": "Các trường đều rõ",
+  "docRetailReceipt": "Hóa đơn bán lẻ",
+  "docUtilityBill": "Hóa đơn điện nước",
+  "docBankTransfer": "Chuyển khoản",
+  "docOther": "Chứng từ khác",
+  "docPhoto": "Ảnh chứng từ",
+  "fieldTotal": "Tổng tiền",
+  "fieldMerchant": "Người bán",
+  "fieldPayer": "Người chi",
+  "fieldPayment": "Thanh toán",
+  "payCash": "Tiền mặt",
+  "payCard": "Thẻ ngân hàng",
+  "payBankTransfer": "Chuyển khoản",
+  "payEwallet": "Ví điện tử",
+  "payUnknown": "Không rõ",
+  "noneOption": "Chưa chọn",
+  "reviewLines": "Dòng hàng ({count})",
+  "@reviewLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowAll": "Xem hết",
+  "reviewShowLess": "Thu gọn",
+  "reviewLinesMatch": "Tổng các dòng hàng khớp tổng tiền",
+  "reviewLinesMismatch": "Tổng các dòng hàng là {sum}, khác tổng tiền",
+  "@reviewLinesMismatch": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSkip": "Bỏ qua",
+  "reviewSave": "Lưu",
+  "reviewSaveNext": "Lưu và tiếp ({count} còn lại)",
+  "@reviewSaveNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewDelete": "Xóa ảnh này",
+  "reviewDeleteTitle": "Xóa ảnh và bản ghi này?",
+  "reviewRetry": "Thử lại",
+  "reviewSavedAlready": "Bản ghi này đã được lưu",
+  "reviewOpenLedger": "Mở trong Sổ ghi",
+  "reviewEmpty": "Không còn ảnh nào chờ duyệt",
+  "reviewMerchantRequired": "Nhập người bán hoặc nội dung",
+  "aiErrorInvalidKey": "Khóa Gemini không hợp lệ hoặc đã bị thu hồi",
+  "aiErrorQuota": "Khóa Gemini đã hết hạn mức, thử lại sau",
+  "aiErrorNetwork": "Không có kết nối mạng",
+  "aiErrorBadOutput": "AI trả về kết quả không dùng được",
+  "aiErrorServer": "Gemini đang bận, thử lại sau",
+  "aiSettingsTitle": "Đọc hóa đơn bằng AI",
+  "aiSettingsIntro": "HouseKeeper dùng Google Gemini để đọc hóa đơn và ảnh chuyển khoản, bằng khóa API của chính bạn. Google có gói miễn phí với hạn mức giới hạn; dùng vượt mức sẽ tính phí vào tài khoản Google của bạn.",
+  "aiSettingsGetKey": "Lấy khóa tại aistudio.google.com/apikey (đăng nhập Google → Create API key), rồi dán vào ô dưới.",
+  "aiKeyLabel": "Khóa Gemini API",
+  "aiKeySave": "Lưu và kiểm tra",
+  "aiKeyCurrent": "Khóa đang dùng: {hint}",
+  "@aiKeyCurrent": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "aiModelLabel": "Model",
+  "aiKeyChange": "Đổi khóa",
+  "aiKeyRemove": "Xóa khóa",
+  "aiKeyRemoveTitle": "Xóa khóa Gemini khỏi máy này?",
+  "aiKeyRemoveBody": "Ảnh chụp sau đó vẫn được lưu nhưng AI sẽ không đọc cho đến khi bạn thêm khóa.",
+  "aiKeyOk": "Khóa hợp lệ · dùng {model}",
+  "@aiKeyOk": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPrivacyNote": "Ảnh đã được bỏ thông tin vị trí trước khi gửi thẳng tới Google Gemini. Với khóa ở gói miễn phí, Google có thể dùng nội dung gửi lên để cải thiện sản phẩm. Khóa nằm trong kho bảo mật của máy này và chỉ được gửi tới Google.",
+  "moreAi": "Đọc hóa đơn bằng AI",
+  "moreAiOn": "Đang dùng {model}",
+  "@moreAiOn": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "moreAiOff": "Chưa có khóa Gemini"
 }

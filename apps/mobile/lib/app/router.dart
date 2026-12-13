@@ -3,10 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:housekeeper/app/providers.dart';
 import 'package:housekeeper/app/routes.dart';
 import 'package:housekeeper/app/shell_scaffold.dart';
+import 'package:housekeeper/features/ai_settings/presentation/ai_settings_screen.dart';
 import 'package:housekeeper/features/ask/presentation/ask_screen.dart';
 import 'package:housekeeper/features/auth/domain/auth.dart';
 import 'package:housekeeper/features/auth/presentation/login_screen.dart';
 import 'package:housekeeper/features/auth/presentation/register_screen.dart';
+import 'package:housekeeper/features/capture/presentation/capture_screen.dart';
+import 'package:housekeeper/features/capture/presentation/review_screen.dart';
 import 'package:housekeeper/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:housekeeper/features/ledger/presentation/entry_form_screen.dart';
 import 'package:housekeeper/features/ledger/presentation/ledger_screen.dart';
@@ -104,6 +107,11 @@ GoRouter createRouter({
                     parentNavigatorKey: rootKey,
                     builder: (_, _) => const CategoriesScreen(),
                   ),
+                  GoRoute(
+                    path: 'ai',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, _) => const AiSettingsScreen(),
+                  ),
                 ],
               ),
             ],
@@ -111,6 +119,19 @@ GoRouter createRouter({
         ],
       ),
       fullScreen(Routes.newEntry, (_) => const EntryFormScreen()),
+      fullScreen(Routes.capture, (_) => const CaptureScreen()),
+      GoRoute(
+        path: Routes.reviewPath,
+        parentNavigatorKey: rootKey,
+        builder: (_, state) => ReviewScreen(
+          ids: [
+            for (final id in (state.uri.queryParameters['ids'] ?? '').split(
+              ',',
+            ))
+              if (id.isNotEmpty) id,
+          ],
+        ),
+      ),
     ],
   );
 }

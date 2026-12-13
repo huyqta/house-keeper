@@ -15,4 +15,16 @@ abstract final class Routes {
   static const newEntry = '/entry/new';
 
   static String entry(String id) => '/ledger/$id';
+
+  /// Camera / gallery for receipts (task #8).
+  static const capture = '/capture';
+
+  /// Review AI results; `ids` are entry ids in order. Without ids it shows
+  /// every pending capture.
+  static const reviewPath = '/review';
+  static String review([List<String> ids = const []]) =>
+      ids.isEmpty ? reviewPath : '$reviewPath?ids=${ids.join(',')}';
+
+  /// User's own Gemini key (BYOK).
+  static const aiSettings = '/more/ai';
 }

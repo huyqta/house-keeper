@@ -12,12 +12,14 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('upgrading v1 → v2 yields the current schema', () async {
-    final connection = await verifier.startAt(1);
-    final db = AppDatabase(connection);
-    addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 2);
-  });
+  for (final from in [1, 2]) {
+    test('upgrading v$from → v3 yields the current schema', () async {
+      final connection = await verifier.startAt(from);
+      final db = AppDatabase(connection);
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 3);
+    });
+  }
 
   test('v1 data survives the upgrade', () async {
     final schema = await verifier.schemaAt(1);
@@ -36,5 +38,7 @@ void main() {
     final members = await db.select(db.members).get();
     expect(members.single.displayName, 'Tôi');
     expect(await db.select(db.localAccounts).get(), isEmpty);
+    expect(await db.select(db.assets).get(), isEmpty);
+    expect(await db.select(db.entries).get(), isEmpty);
   });
 }
