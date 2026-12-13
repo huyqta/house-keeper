@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:housekeeper/app/providers.dart';
 import 'package:housekeeper/app/router.dart';
 import 'package:housekeeper/core/theme/app_theme.dart';
+import 'package:housekeeper/core/widgets/hk_async_view.dart';
 import 'package:housekeeper/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,9 +35,29 @@ class HouseKeeperApp extends ConsumerWidget {
           data: mq.copyWith(
             textScaler: mq.textScaler.clamp(maxScaleFactor: 1.3),
           ),
-          child: child!,
+          child: _HouseholdGate(child: child!),
         );
       },
     );
+  }
+}
+
+/// Waits for the local database and household before showing any screen.
+class _HouseholdGate extends ConsumerWidget {
+  const new({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return switch (ref.watch(currentHouseholdProvider)) {
+      AsyncData() => child,
+      AsyncError() => Material(
+        child: HkErrorView(
+          onRetry: () => ref.invalidate(currentHouseholdProvider),
+        ),
+      ),
+      _ => const Material(child: HkLoadingView()),
+    };
   }
 }

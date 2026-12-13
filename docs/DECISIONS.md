@@ -12,6 +12,23 @@ Ghi mỗi quyết định kỹ thuật hoặc giả định mới theo mẫu dư
 - Hệ quả: ảnh hưởng tới phần nào
 ```
 
+## 2026-12-13 – Bản chạy được trên máy, chưa đăng nhập (trước nhiệm vụ #4)
+- Bối cảnh: chủ dự án yêu cầu có APK/IPA chạy được trước, tạm chưa cần OAuth; dữ liệu lưu trên thiết bị. Thông tin đăng nhập sẽ cung cấp sau.
+- Quyết định:
+  - Làm trước phần cục bộ của nhiệm vụ #5 (Drift + outbox, chưa có SyncEngine/`/sync`) và một phần nhiệm vụ #11 (Tổng quan, Sổ ghi). Lần mở đầu tiên app tự tạo một hộ cục bộ ("Nhà của tôi", thành viên "Tôi", vai trò owner) cùng 13 danh mục mặc định giống migration server. Khi có đăng nhập (#4), hộ cục bộ sẽ được gắn với hộ trên server.
+  - Bảng Drift trùng tên cột với Postgres (`household_id`, `paid_on`, `deleted_at`…), tiền là `INTEGER` VND, ngày không giờ lưu dạng chuỗi `YYYY-MM-DD` để không lệch múi giờ. Mỗi lần ghi đều thêm một dòng vào `outbox` để đồng bộ sau. Xóa là xóa mềm.
+  - Tổng tháng, tổng theo danh mục, ngân sách đều tính bằng SQL trong repository (quy tắc 5); UI chỉ hiển thị.
+  - Bản ghi người dùng tự nhập có `status = confirmed`, `source = text`; quy tắc 4 (`pending_review`) chỉ áp dụng cho kết quả AI.
+  - Nút giữa thanh điều hướng tạm đổi icon máy ảnh thành dấu "+" và mở form nhập tay (`/entry/new`) cho đến khi có camera (#8); route `/capture` sẽ được thêm lại khi đó. Các mục chưa làm trong "Thêm" hiển thị "Sắp có" và bị vô hiệu; tab "Hỏi AI" báo cần đăng nhập.
+  - Thư viện thêm ngoài danh sách: `drift_flutter` (mở SQLite đúng thư mục trên Android/iOS, cùng hệ sinh thái drift; kéo theo `path_provider`), `drift_dev` + `build_runner` (sinh code drift; file `app_database.g.dart` được commit để CI và người clone không phải chạy codegen), `meta` (`@immutable` cho model domain thuần Dart). Không dùng `freezed`: cú pháp constructor `new(...)` của Dart 3.14 chưa chắc tương thích với code freezed sinh ra; model domain là class bất biến viết tay. Chưa dùng `riverpod_generator`; provider viết tay (`StreamProvider`/`Notifier`).
+  - UUID v7 tự viết (`core/utils/uuid_v7.dart`, ~20 dòng) thay vì thêm gói `uuid`.
+  - `sqlite3` 3.x dùng build hooks; `sqlite3_flutter_libs` chỉ còn là gói rỗng đi kèm `drift_flutter`.
+  - Widget test dùng DB trong bộ nhớ với `closeStreamsSynchronously: true` và không gọi `close()` ở teardown (đóng DB từ widget test bị kẹt giữa vùng fake-async và vùng thực).
+  - Icon app tạm (ngôi nhà trắng + đồng xu vàng trên nền `primary`) vẽ bằng script; thay bằng icon thiết kế chính thức trước khi phát hành.
+  - Build: workflow `build.yml` chạy khi push lên `main` hoặc `claude/**`, tạo APK release ký bằng khóa debug (cài thẳng được) và IPA chưa ký, đăng lên pre-release `dev-latest`. IPA muốn cài lên iPhone phải được ký lại (Sideloadly/AltStore bằng Apple ID) hoặc chờ TestFlight (#16, cần tài khoản Apple Developer).
+- Phương án đã cân nhắc: dựng Android SDK trong môi trường phát triển để build APK cục bộ. Không làm được vì mạng chặn `dl.google.com`, còn Docker Hub thì đang giới hạn lượt tải.
+- Hệ quả: chưa có bước nào chạy app trên máy thật hay emulator; kiểm chứng bằng 115 test (repository, widget, luồng thêm/sửa/xóa, golden màn Tổng quan và Sổ ghi) cùng bản build trên GitHub Actions.
+
 ## 2026-12-12 – Nhiệm vụ #3: lược đồ, RLS, pgvector
 - Bối cảnh: dựng 11 bảng trong DESIGN.md kèm RLS theo `household_id`.
 - Quyết định:

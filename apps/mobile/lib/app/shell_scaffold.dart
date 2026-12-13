@@ -1,5 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:housekeeper/app/router.dart';
+import 'package:housekeeper/app/routes.dart';
 import 'package:housekeeper/core/widgets/hk_bottom_nav.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,7 +20,7 @@ class ShellScaffold extends StatelessWidget {
           // Tapping the active tab returns to its root.
           initialLocation: tab.index == shell.currentIndex,
         ),
-        onCapture: () => context.push(Routes.capture),
+        onCapture: () => context.push(Routes.newEntry),
       ),
     );
   }

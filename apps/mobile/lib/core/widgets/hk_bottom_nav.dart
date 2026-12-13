@@ -58,7 +58,7 @@ class HkBottomNav extends StatelessWidget {
             Icons.format_list_bulleted,
             l10n.navLedger,
           ),
-          _CaptureButton(label: l10n.navCapture, onTap: onCapture),
+          _CaptureButton(label: l10n.navAdd, onTap: onCapture),
           tab(
             HkTab.ask,
             Icons.chat_bubble_outline,
@@ -155,11 +155,8 @@ class _CaptureButton extends StatelessWidget {
               onTap: onTap,
               child: SizedBox.square(
                 dimension: AppSizes.captureButton,
-                child: Icon(
-                  Icons.photo_camera_outlined,
-                  size: 28,
-                  color: hk.surface,
-                ),
+                // Opens manual entry until the camera lands (task #8).
+                child: Icon(Icons.add, size: 28, color: hk.surface),
               ),
             ),
           ),

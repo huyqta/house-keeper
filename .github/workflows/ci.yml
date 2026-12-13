@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -71,45 +71,3 @@ jobs:
           version: latest
       - run: supabase db start
       - run: supabase test db
-
-  build-android:
-    name: Build APK (unsigned)
-    if: github.ref == 'refs/heads/main'
-    needs: [secrets, mobile, functions, database]
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/mobile
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - run: flutter build apk --release --dart-define-from-file=env/example.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: housekeeper-apk
-          path: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
-
-  build-ios:
-    name: Build IPA (no codesign)
-    if: github.ref == 'refs/heads/main'
-    needs: [secrets, mobile, functions, database]
-    runs-on: macos-latest
-    defaults:
-      run:
-        working-directory: apps/mobile
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - run: flutter build ipa --release --no-codesign --dart-define-from-file=env/example.json

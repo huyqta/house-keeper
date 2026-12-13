@@ -55,7 +55,7 @@ void main() {
         tester.getSize(find.byKey(const Key('hk-capture-button'))),
         const Size(60, 60),
       );
-      expect(find.bySemanticsLabel('Chụp hóa đơn'), findsOneWidget);
+      expect(find.bySemanticsLabel('Thêm bản ghi'), findsOneWidget);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       handle.dispose();
     });

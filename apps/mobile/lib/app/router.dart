@@ -1,24 +1,32 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:housekeeper/app/routes.dart';
 import 'package:housekeeper/app/shell_scaffold.dart';
 import 'package:housekeeper/features/ask/presentation/ask_screen.dart';
-import 'package:housekeeper/features/capture/presentation/capture_screen.dart';
 import 'package:housekeeper/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:housekeeper/features/ledger/presentation/entry_form_screen.dart';
 import 'package:housekeeper/features/ledger/presentation/ledger_screen.dart';
+import 'package:housekeeper/features/settings/presentation/categories_screen.dart';
 import 'package:housekeeper/features/settings/presentation/more_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Route paths (AI_GUIDE "Màn hình và điều hướng").
-abstract final class Routes {
-  static const home = '/home';
-  static const ledger = '/ledger';
-  static const ask = '/ask';
-  static const more = '/more';
-  static const capture = '/capture';
-}
+export 'package:housekeeper/app/routes.dart';
 
 GoRouter createRouter({String initialLocation = Routes.home}) {
   final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+  // Full-screen pages open above the shell (no bottom navigation).
+  GoRoute fullScreen(String path, Widget Function(GoRouterState) build) =>
+      GoRoute(
+        path: path,
+        parentNavigatorKey: rootKey,
+        pageBuilder: (_, state) => MaterialPage(
+          key: state.pageKey,
+          fullscreenDialog: true,
+          child: build(state),
+        ),
+      );
+
   return GoRouter(
     navigatorKey: rootKey,
     initialLocation: initialLocation,
@@ -40,6 +48,15 @@ GoRouter createRouter({String initialLocation = Routes.home}) {
               GoRoute(
                 path: Routes.ledger,
                 builder: (_, _) => const LedgerScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':entryId',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, state) => EntryFormScreen(
+                      entryId: state.pathParameters['entryId'],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -50,21 +67,22 @@ GoRouter createRouter({String initialLocation = Routes.home}) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: Routes.more, builder: (_, _) => const MoreScreen()),
+              GoRoute(
+                path: Routes.more,
+                builder: (_, _) => const MoreScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'categories',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, _) => const CategoriesScreen(),
+                  ),
+                ],
+              ),
             ],
           ),
         ],
       ),
-      // Full-screen flows open above the shell.
-      GoRoute(
-        path: Routes.capture,
-        parentNavigatorKey: rootKey,
-        pageBuilder: (_, state) => MaterialPage(
-          key: state.pageKey,
-          fullscreenDialog: true,
-          child: const CaptureScreen(),
-        ),
-      ),
+      fullScreen(Routes.newEntry, (_) => const EntryFormScreen()),
     ],
   );
 }

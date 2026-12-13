@@ -1,30 +1,271 @@
 {
   "@@locale": "vi",
   "appTitle": "HouseKeeper",
-  "@appTitle": {"description": "Tên ứng dụng"},
-
+  "@appTitle": {
+    "description": "Tên ứng dụng"
+  },
   "navHome": "Tổng quan",
   "navLedger": "Sổ ghi",
   "navAsk": "Hỏi AI",
   "navMore": "Thêm",
   "navCapture": "Chụp hóa đơn",
-  "@navCapture": {"description": "Nhãn trợ năng cho nút Chụp giữa thanh điều hướng"},
-
+  "@navCapture": {
+    "description": "Nhãn trợ năng cho nút Chụp giữa thanh điều hướng"
+  },
   "aiUncertain": "AI chưa chắc chắn",
-  "@aiUncertain": {"description": "Nhãn bên phải ô nhập khi độ tin cậy < 0,8"},
-
+  "@aiUncertain": {
+    "description": "Nhãn bên phải ô nhập khi độ tin cậy < 0,8"
+  },
   "pendingCount": "{count} bản ghi chờ duyệt",
-  "@pendingCount": {"placeholders": {"count": {"type": "int"}}},
+  "@pendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pendingSubtitle": "AI đã đọc xong {count} hóa đơn mới",
-  "@pendingSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@pendingSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pendingBannerSemantics": "Mở hàng chờ duyệt",
-
   "budgetProgressSemantics": "Đã dùng {percent}% ngân sách",
-  "@budgetProgressSemantics": {"placeholders": {"percent": {"type": "int"}}},
-
+  "@budgetProgressSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "back": "Quay lại",
   "close": "Đóng",
-  "captureTitle": "Chụp",
   "comingSoon": "Màn hình này sẽ có trong bản tới.",
-  "@comingSoon": {"description": "Trạng thái tạm cho màn chưa triển khai"}
+  "@comingSoon": {
+    "description": "Trạng thái tạm cho màn chưa triển khai"
+  },
+  "navAdd": "Thêm bản ghi",
+  "@navAdd": {
+    "description": "Nhãn trợ năng nút giữa (tạm mở form nhập tay cho đến khi có camera)"
+  },
+  "defaultHouseholdName": "Nhà của tôi",
+  "defaultMemberName": "Tôi",
+  "loading": "Đang tải…",
+  "errorGeneric": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+  "retry": "Thử lại",
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "delete": "Xóa",
+  "saved": "Đã lưu",
+  "deleted": "Đã xóa",
+  "greetingMorning": "Chào buổi sáng, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Chào buổi chiều, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Chào buổi tối, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "monthSpending": "Chi tiêu tháng {month}",
+  "@monthSpending": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "daysLeft": "Còn {count} ngày",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetPercent": "{percent}% ngân sách",
+  "@budgetPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetTotal": "Ngân sách {amount}",
+  "@budgetTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetNotSet": "Chưa đặt ngân sách",
+  "setBudget": "Đặt ngân sách",
+  "byCategory": "Theo danh mục",
+  "seeAll": "Xem tất cả",
+  "dashboardEmpty": "Tháng này chưa có khoản chi nào. Ghi khoản đầu tiên để xem tổng quan.",
+  "addExpense": "Thêm khoản chi",
+  "ledgerTitle": "Sổ ghi",
+  "search": "Tìm kiếm",
+  "searchHint": "Tìm theo nội dung, ghi chú",
+  "closeSearch": "Đóng tìm kiếm",
+  "previousMonth": "Tháng trước",
+  "nextMonth": "Tháng sau",
+  "monthYear": "Tháng {month}/{year}",
+  "@monthYear": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "monthTotals": "Chi {expense} · Thu {income}",
+  "@monthTotals": {
+    "placeholders": {
+      "expense": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAll": "Tất cả",
+  "filterExpense": "Chi",
+  "filterIncome": "Thu",
+  "filterPending": "Chờ duyệt",
+  "filterPendingCount": "Chờ duyệt · {count}",
+  "@filterPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterZalo": "Từ Zalo",
+  "today": "Hôm nay, {date}",
+  "@today": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterday": "Hôm qua, {date}",
+  "@yesterday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerEmpty": "Chưa có bản ghi nào trong tháng này.",
+  "ledgerEmptyFiltered": "Không có bản ghi phù hợp.",
+  "pendingReview": "Chờ duyệt",
+  "uncategorized": "Chưa phân loại",
+  "sourceCamera": "ảnh hóa đơn",
+  "sourceVoice": "giọng nói",
+  "sourceText": "văn bản",
+  "sourceShare": "chia sẻ",
+  "sourceZalo": "từ Zalo",
+  "entryNewTitle": "Thêm bản ghi",
+  "entryEditTitle": "Sửa bản ghi",
+  "typeExpense": "Khoản chi",
+  "typeIncome": "Khoản thu",
+  "fieldAmount": "Số tiền",
+  "amountHint": "VD: 350k, 2 triệu rưỡi",
+  "amountInvalid": "Số tiền chưa hợp lệ",
+  "amountPreview": "= {amount}",
+  "@amountPreview": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldTitle": "Nội dung",
+  "titleHint": "VD: Đi chợ",
+  "titleRequired": "Nhập nội dung",
+  "fieldCategory": "Danh mục",
+  "fieldDate": "Ngày",
+  "fieldNote": "Ghi chú",
+  "noteHint": "Không bắt buộc",
+  "deleteEntryTitle": "Xóa bản ghi?",
+  "deleteEntryBody": "Bản ghi sẽ bị xóa khỏi sổ.",
+  "entryNotFound": "Không tìm thấy bản ghi.",
+  "askOffline": "Hỏi AI cần đăng nhập và kết nối máy chủ. Tính năng này sẽ có trong bản tới.",
+  "moreTitle": "Thêm",
+  "moreHousehold": "Hộ gia đình",
+  "moreHouseholdSubtitle": "{household} · {member}",
+  "@moreHouseholdSubtitle": {
+    "placeholders": {
+      "household": {
+        "type": "String"
+      },
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "moreCategories": "Danh mục & ngân sách",
+  "moreAlbum": "Album gia đình",
+  "moreZalo": "Nhập từ Zalo",
+  "moreMembers": "Thành viên",
+  "moreStorage": "Kho lưu trữ",
+  "moreExport": "Xuất dữ liệu",
+  "comingSoonShort": "Sắp có",
+  "localDataNote": "Dữ liệu đang được lưu trên máy này. Đăng nhập và đồng bộ giữa các thành viên sẽ có trong bản tới.",
+  "editHousehold": "Sửa thông tin hộ",
+  "householdNameLabel": "Tên hộ",
+  "memberNameLabel": "Tên của bạn",
+  "nameRequired": "Không được để trống",
+  "categoriesTitle": "Danh mục & ngân sách",
+  "expenseCategories": "Khoản chi",
+  "incomeCategories": "Khoản thu",
+  "budgetPerMonth": "{amount}/tháng",
+  "@budgetPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDialogTitle": "Ngân sách tháng – {category}",
+  "@budgetDialogTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetHint": "VD: 6 triệu. Để trống để bỏ ngân sách",
+  "categoryShare": "{percent}%",
+  "@categoryShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }
