@@ -40,3 +40,4 @@ Thumbs.db
 
 # Generated localizations (flutter gen-l10n)
 apps/mobile/lib/l10n/app_localizations*.dart
+dist/
