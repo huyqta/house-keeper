@@ -5,7 +5,16 @@ import 'package:housekeeper/core/db/tables.dart';
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [Households, Members, Categories, Entries, Transactions, Outbox],
+  tables: [
+    Households,
+    Members,
+    Categories,
+    Entries,
+    Transactions,
+    Outbox,
+    LocalAccounts,
+    LocalSessions,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
@@ -14,7 +23,7 @@ class AppDatabase extends _$AppDatabase {
   factory device() => AppDatabase(driftDatabase(name: 'housekeeper'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -27,6 +36,13 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE INDEX entries_status_idx ON entries (household_id, status)',
       );
+    },
+    onUpgrade: (m, from, to) async {
+      // v2: local username/password sign-in.
+      if (from < 2) {
+        await m.createTable(localAccounts);
+        await m.createTable(localSessions);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

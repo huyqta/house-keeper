@@ -6,6 +6,7 @@ analyzer:
     - android/**
     - ios/**
     - lib/l10n/app_localizations*.dart
+    - test/generated_migrations/**
   errors:
     # Generated l10n and tests are noisy with docs requirements.
     public_member_api_docs: ignore

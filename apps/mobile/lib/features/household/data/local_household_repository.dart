@@ -89,12 +89,12 @@ class LocalHouseholdRepository implements HouseholdRepository {
   }
 
   @override
-  Stream<LocalHousehold> watch(String householdId) {
+  Stream<LocalHousehold> watch(String householdId, {String? memberId}) {
     final q = _db.select(_db.households).join([
       innerJoin(
         _db.members,
         _db.members.householdId.equalsExp(_db.households.id) &
-            _db.members.role.equals('owner'),
+            _memberFilter(memberId),
       ),
     ])..where(_db.households.id.equals(householdId));
     return q.watchSingle().map(_map);
@@ -105,6 +105,7 @@ class LocalHouseholdRepository implements HouseholdRepository {
     required String householdId,
     required String householdName,
     required String memberName,
+    String? memberId,
   }) {
     final now = DateTime.now();
     return _db.transaction(() async {
@@ -114,7 +115,7 @@ class LocalHouseholdRepository implements HouseholdRepository {
         HouseholdsCompanion(name: Value(householdName), updatedAt: Value(now)),
       );
       await (_db.update(_db.members)..where(
-            (m) => m.householdId.equals(householdId) & m.role.equals('owner'),
+            (m) => m.householdId.equals(householdId) & _memberFilter(memberId),
           ))
           .write(
             MembersCompanion(
@@ -124,4 +125,8 @@ class LocalHouseholdRepository implements HouseholdRepository {
           );
     });
   }
+
+  Expression<bool> _memberFilter(String? memberId) => memberId == null
+      ? _db.members.role.equals('owner')
+      : _db.members.id.equals(memberId);
 }

@@ -35,11 +35,14 @@ abstract interface class HouseholdRepository {
     required String defaultMemberName,
   });
 
-  Stream<LocalHousehold> watch(String householdId);
+  /// Household plus [memberId] (the signed-in member; owner when null).
+  Stream<LocalHousehold> watch(String householdId, {String? memberId});
 
+  /// Renames the household and [memberId] (owner when null).
   Future<void> rename({
     required String householdId,
     required String householdName,
     required String memberName,
+    String? memberId,
   });
 }

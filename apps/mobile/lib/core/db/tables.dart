@@ -113,3 +113,35 @@ class Outbox extends Table {
   DateTimeColumn get nextTryAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
+
+/// Device-only username/password accounts until OAuth arrives (task #4).
+/// Each account is one member of the local household. Only a salted
+/// PBKDF2 hash is stored, never the password; see DECISIONS.md.
+@DataClassName('LocalAccountRow')
+class LocalAccounts extends Table {
+  TextColumn get id => text()();
+
+  /// Lower-case, 3–32 chars of [a-z0-9._-].
+  TextColumn get username => text().unique()();
+  TextColumn get memberId => text().references(Members, #id)();
+
+  /// Hex-encoded PBKDF2-HMAC-SHA256 output and salt.
+  TextColumn get passwordHash => text()();
+  TextColumn get salt => text()();
+  IntColumn get iterations => integer()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get lastLoginAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// The remembered sign-in: at most one row.
+@DataClassName('LocalSessionRow')
+class LocalSessions extends Table {
+  TextColumn get accountId => text().references(LocalAccounts, #id)();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {accountId};
+}

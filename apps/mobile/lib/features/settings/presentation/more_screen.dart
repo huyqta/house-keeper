@@ -21,6 +21,7 @@ class MoreScreen extends ConsumerWidget {
     final household =
         ref.watch(householdProvider).value ??
         ref.watch(currentHouseholdProvider).requireValue;
+    final account = ref.watch(authStateProvider).value?.account;
 
     Widget item(
       IconData icon,
@@ -100,6 +101,41 @@ class MoreScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: AppSpacing.m),
+          HkCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                if (account != null)
+                  ListTile(
+                    leading: Icon(Icons.person_outline, color: hk.primary),
+                    title: Text(
+                      l10n.moreAccount,
+                      style: AppTextStyles.rowTitle.copyWith(
+                        color: hk.textPrimary,
+                      ),
+                    ),
+                    subtitle: Text(
+                      l10n.moreAccountSubtitle(account.username),
+                      style: AppTextStyles.caption.copyWith(
+                        color: hk.textSecondary,
+                      ),
+                    ),
+                  ),
+                ListTile(
+                  key: const Key('logout'),
+                  leading: Icon(Icons.logout, color: hk.primary),
+                  title: Text(
+                    l10n.logout,
+                    style: AppTextStyles.rowTitle.copyWith(
+                      color: hk.textPrimary,
+                    ),
+                  ),
+                  onTap: () => _logout(context, ref),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: AppSpacing.l),
           Text(
             l10n.localDataNote,
@@ -127,7 +163,31 @@ class MoreScreen extends ConsumerWidget {
           householdId: h.id,
           householdName: result.$1,
           memberName: result.$2,
+          memberId: h.memberId,
         );
+  }
+
+  Future<void> _logout(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.logoutConfirmTitle),
+        content: Text(l10n.logoutConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.logout),
+          ),
+        ],
+      ),
+    );
+    // The router sends the user to /login once the session is gone.
+    if (ok ?? false) await ref.read(authRepositoryProvider).logout();
   }
 }
 

@@ -42,7 +42,8 @@ class HouseKeeperApp extends ConsumerWidget {
   }
 }
 
-/// Waits for the local database and household before showing any screen.
+/// Waits for the local database, household and sign-in state before
+/// showing any screen.
 class _HouseholdGate extends ConsumerWidget {
   const new({required this.child});
 
@@ -50,14 +51,20 @@ class _HouseholdGate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return switch (ref.watch(currentHouseholdProvider)) {
-      AsyncData() => child,
-      AsyncError() => Material(
+    final household = ref.watch(currentHouseholdProvider);
+    final auth = ref.watch(authStateProvider);
+    if (household.hasError || auth.hasError) {
+      return Material(
         child: HkErrorView(
-          onRetry: () => ref.invalidate(currentHouseholdProvider),
+          onRetry: () {
+            ref
+              ..invalidate(currentHouseholdProvider)
+              ..invalidate(authStateProvider);
+          },
         ),
-      ),
-      _ => const Material(child: HkLoadingView()),
-    };
+      );
+    }
+    if (household.hasValue && auth.hasValue) return child;
+    return const Material(child: HkLoadingView());
   }
 }

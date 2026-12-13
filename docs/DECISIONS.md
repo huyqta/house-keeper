@@ -12,6 +12,20 @@ Ghi mỗi quyết định kỹ thuật hoặc giả định mới theo mẫu dư
 - Hệ quả: ảnh hưởng tới phần nào
 ```
 
+## 2026-12-13 – Đăng nhập bằng tên đăng nhập + mật khẩu lưu trên máy
+- Bối cảnh: chủ dự án muốn có đăng nhập ngay, trước khi có OAuth (nhiệm vụ #4); tạm chấp nhận lưu tài khoản trong DB cục bộ.
+- Quyết định:
+  - Bảng Drift `local_accounts` (username duy nhất, viết thường, 3–32 ký tự `[a-z0-9._-]`; `member_id`; `password_hash`, `salt`, `iterations`) và `local_sessions` (tối đa một dòng = phiên được ghi nhớ). Lược đồ lên v2, migration v1→v2 chỉ tạo hai bảng; test bằng `SchemaVerifier` với lược đồ dump trong `apps/mobile/drift_schemas/`.
+  - Không lưu mật khẩu. Băm PBKDF2-HMAC-SHA256, salt ngẫu nhiên 16 byte (`Random.secure`), khóa 32 byte, 100.000 vòng (~0,27 s trên x86 AOT; ước tính 0,5–1 s trên điện thoại tầm trung), chạy trong `Isolate.run`. Tự cài trên `Hmac` của gói `crypto` (đã có trong danh sách cho phép), kiểm bằng vector chuẩn PBKDF2-HMAC-SHA256 (c = 1, 2, 4096; dkLen 40). Số vòng lưu theo từng tài khoản để tăng sau này mà không làm hỏng tài khoản cũ. So sánh hash theo thời gian không đổi.
+  - Không ghi sẵn tài khoản nào trong code. Lần mở đầu hiện màn "Tạo tài khoản"; tài khoản đầu tiên nhận member chủ hộ đang có (giữ nguyên dữ liệu đã nhập trước đó), tài khoản sau là member mới (`role = member`) của cùng hộ. Bản ghi mới gắn `member_id` của tài khoản đang đăng nhập.
+  - Sai tên hoặc sai mật khẩu báo cùng một lỗi. Mật khẩu tối thiểu 6 ký tự.
+  - go_router chuyển hướng theo `authStateProvider` qua `refreshListenable` (không dựng lại router). Đăng xuất ở màn Thêm.
+- Phương án đã cân nhắc: `flutter_secure_storage` cho phiên (không cần: phiên chỉ trỏ tới tài khoản, không chứa bí mật); bcrypt/argon2 (cần thư viện ngoài danh sách hoặc mã native).
+- Hệ quả:
+  - Đây là khóa màn hình giữa các thành viên dùng chung máy, không phải bảo mật dữ liệu: DB SQLite chưa mã hóa, ai có quyền đọc file app vẫn đọc được sổ.
+  - Chưa có giới hạn số lần thử, đổi mật khẩu hay lấy lại mật khẩu; quên mật khẩu thì phải tạo tài khoản khác (dữ liệu vẫn còn vì cùng một hộ).
+  - Khi làm nhiệm vụ #4: Supabase Auth thay thế bảng này; tài khoản cục bộ sẽ được liên kết hoặc bỏ, quyết định lúc đó.
+
 ## 2026-12-13 – Bản chạy được trên máy, chưa đăng nhập (trước nhiệm vụ #4)
 - Bối cảnh: chủ dự án yêu cầu có APK/IPA chạy được trước, tạm chưa cần OAuth; dữ liệu lưu trên thiết bị. Thông tin đăng nhập sẽ cung cấp sau.
 - Quyết định:

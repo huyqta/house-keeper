@@ -235,7 +235,7 @@
   "moreStorage": "Kho lưu trữ",
   "moreExport": "Xuất dữ liệu",
   "comingSoonShort": "Sắp có",
-  "localDataNote": "Dữ liệu đang được lưu trên máy này. Đăng nhập và đồng bộ giữa các thành viên sẽ có trong bản tới.",
+  "localDataNote": "Dữ liệu và tài khoản đang được lưu trên máy này. Đăng nhập Google/Apple và đồng bộ giữa các thành viên sẽ có trong bản tới.",
   "editHousehold": "Sửa thông tin hộ",
   "householdNameLabel": "Tên hộ",
   "memberNameLabel": "Tên của bạn",
@@ -267,5 +267,47 @@
         "type": "int"
       }
     }
-  }
+  },
+  "authEyebrow": "HouseKeeper · Tài khoản trên máy này",
+  "loginTitle": "Đăng nhập",
+  "loginSubtitle": "Nhập tên đăng nhập và mật khẩu đã tạo trên máy này.",
+  "registerTitle": "Tạo tài khoản",
+  "registerSubtitle": "Tài khoản và mật khẩu chỉ lưu trên máy này, chưa đồng bộ lên mạng. Mỗi người trong nhà có thể tạo một tài khoản riêng.",
+  "usernameLabel": "Tên đăng nhập",
+  "usernameHelp": "3–32 ký tự: chữ thường không dấu, số, dấu . _ -",
+  "displayNameLabel": "Tên hiển thị",
+  "displayNameHint": "VD: Bố, Mẹ, Lan",
+  "passwordLabel": "Mật khẩu",
+  "passwordConfirmLabel": "Nhập lại mật khẩu",
+  "showPassword": "Hiện mật khẩu",
+  "hidePassword": "Ẩn mật khẩu",
+  "usernameInvalid": "Tên đăng nhập chưa hợp lệ",
+  "usernameTaken": "Tên đăng nhập này đã có trên máy",
+  "passwordTooShort": "Mật khẩu cần ít nhất {min} ký tự",
+  "@passwordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordMismatch": "Hai mật khẩu chưa khớp",
+  "invalidCredentials": "Sai tên đăng nhập hoặc mật khẩu",
+  "loginAction": "Đăng nhập",
+  "registerAction": "Tạo tài khoản",
+  "toRegister": "Tạo tài khoản mới",
+  "toLogin": "Đã có tài khoản? Đăng nhập",
+  "passwordRecoveryNote": "Chưa có cách lấy lại mật khẩu khi quên. Hãy ghi nhớ hoặc lưu ở nơi an toàn.",
+  "moreAccount": "Tài khoản",
+  "moreAccountSubtitle": "Đang đăng nhập: {username}",
+  "@moreAccountSubtitle": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "logout": "Đăng xuất",
+  "logoutConfirmTitle": "Đăng xuất khỏi máy này?",
+  "logoutConfirmBody": "Dữ liệu vẫn nằm trên máy. Lần sau cần nhập lại mật khẩu."
 }

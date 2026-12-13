@@ -6,7 +6,26 @@ import 'package:housekeeper/app/app.dart';
 import 'package:housekeeper/app/providers.dart';
 import 'package:housekeeper/core/db/app_database.dart';
 import 'package:housekeeper/core/theme/app_theme.dart';
+import 'package:housekeeper/core/utils/password_hasher.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// Sign-in state the app starts in.
+enum AuthSeed {
+  /// First launch: no account yet (register page).
+  none,
+
+  /// An account exists but nobody is signed in (login page).
+  signedOut,
+
+  /// [testUsername] is signed in (the default).
+  signedIn,
+}
+
+const testUsername = 'tester';
+const testPassword = 'matkhau123';
+
+/// Few iterations and no isolate: isolates need real async.
+const fastHasher = PasswordHasher(iterations: 2, useIsolate: false);
 
 /// Fixed "now" for screen tests: 12/12/2026 19:00 (matches the mockups).
 final testNow = DateTime(2026, 12, 12, 19);
@@ -39,6 +58,7 @@ extension PumpApp on WidgetTester {
   /// [seed] runs against the database before the first frame.
   Future<AppDatabase> pumpHouseKeeper({
     Future<void> Function(ProviderContainer c)? seed,
+    AuthSeed auth = AuthSeed.signedIn,
     double dpr = 2,
   }) async {
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -58,6 +78,7 @@ extension PumpApp on WidgetTester {
       overrides: [
         databaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => testNow),
+        passwordHasherProvider.overrideWithValue(fastHasher),
       ],
     );
     // The in-memory database is not closed: closing it from a widget test
@@ -68,7 +89,17 @@ extension PumpApp on WidgetTester {
       container.dispose();
     });
     await runAsync(() async {
-      await container.read(currentHouseholdProvider.future);
+      final household = await container.read(currentHouseholdProvider.future);
+      if (auth != AuthSeed.none) {
+        final repo = container.read(authRepositoryProvider);
+        await repo.register(
+          householdId: household.id,
+          username: testUsername,
+          displayName: household.memberName,
+          password: testPassword,
+        );
+        if (auth == AuthSeed.signedOut) await repo.logout();
+      }
       await seed?.call(container);
     });
     await pumpWidget(
