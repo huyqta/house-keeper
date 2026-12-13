@@ -66,7 +66,7 @@ void main() {
     );
     expect(tile.enabled, isFalse);
     expect(
-      find.textContaining('Dữ liệu đang được lưu trên máy này'),
+      find.textContaining('Dữ liệu và tài khoản đang được lưu trên máy này'),
       findsOneWidget,
     );
   });
