@@ -4,7 +4,7 @@
 
 > Trạng thái: Giai đoạn 0 xong; đã có bản chạy ngoại tuyến (nhập thu/chi, Sổ ghi, Tổng quan, ngân sách), dữ liệu lưu trên máy, đăng nhập bằng tên đăng nhập + mật khẩu lưu trên máy (chưa có Google/Apple).
 >
-> Tải bản thử nghiệm: [Releases → dev-latest](../../releases/tag/dev-latest) (`HouseKeeper.apk` cho Android, `HouseKeeper-unsigned.ipa` cho iOS: cần ký lại trước khi cài).
+> Tải bản thử nghiệm: [Releases → bản mới nhất](../../releases/latest). Trên Android, mở `https://github.com/huyqta/house-keeper/releases/latest/download/HouseKeeper.apk` ngay trên điện thoại để cài, hoặc thêm repo vào [Obtainium](https://github.com/ImranR98/Obtainium) để tự nhận bản mới. `HouseKeeper-unsigned.ipa` cho iOS cần ký lại trước khi cài.
 
 ## Tài liệu
 

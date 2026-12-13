@@ -12,6 +12,15 @@ Ghi mỗi quyết định kỹ thuật hoặc giả định mới theo mẫu dư
 - Hệ quả: ảnh hưởng tới phần nào
 ```
 
+## 2026-12-13 – Khóa ký APK cố định và mỗi bản build một release
+- Bối cảnh: chủ dự án muốn cài và cập nhật APK thẳng trên điện thoại. APK cũ ký bằng khóa debug do máy CI tạo mới mỗi lần, nên Android từ chối cài đè; gỡ ra cài lại thì mất dữ liệu (dữ liệu chỉ nằm trên máy). Release `dev-latest` bị tạo lại với cùng tag nên công cụ kiểm tra cập nhật không thấy bản mới.
+- Quyết định:
+  - Khóa phát hành RSA 4096, PKCS12, alias `housekeeper`, hạn 10.000 ngày. Lưu ngoài repo: GitHub Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`; bản sao do chủ dự án giữ. Vân tay chứng chỉ SHA-256 (công khai) `53:61:1A:FA:A6:AB:06:CE:33:59:24:22:49:EF:C6:0A:20:F3:61:10:1D:11:43:17:32:4E:E3:11:0E:62:DA:1B`; CI dừng nếu APK ký bằng khóa khác.
+  - Gradle đọc khóa từ biến môi trường `HK_KEYSTORE_PATH`, `HK_KEYSTORE_PASSWORD`, `HK_KEY_ALIAS`, `HK_KEY_PASSWORD`; không có thì dùng khóa debug (build trên máy dev). CI thiếu secret thì vẫn build nhưng báo cảnh báo.
+  - Phiên bản `0.1.<số lần chạy>`, versionCode = số lần chạy. Mỗi bản build tạo release `v0.1.<n>` đánh dấu latest; giữ 5 bản gần nhất. Link cố định `releases/latest/download/HouseKeeper.apk`.
+- Phương án đã cân nhắc: Firebase App Distribution (thêm tài khoản và SDK); tự kiểm tra cập nhật trong app (cần quyền REQUEST_INSTALL_PACKAGES và thư viện ngoài danh sách; có thể làm sau); Play Console kênh nội bộ (cần tài khoản nhà phát triển).
+- Hệ quả: mất khóa thì không bao giờ cập nhật đè được nữa, phải giữ bản sao an toàn. Lần chuyển từ khóa debug sang khóa này cần gỡ app một lần. Khi lên Google Play (nhiệm vụ #16) có thể dùng chính khóa này làm upload key.
+
 ## 2026-12-13 – Đăng nhập bằng tên đăng nhập + mật khẩu lưu trên máy
 - Bối cảnh: chủ dự án muốn có đăng nhập ngay, trước khi có OAuth (nhiệm vụ #4); tạm chấp nhận lưu tài khoản trong DB cục bộ.
 - Quyết định:

@@ -34,10 +34,45 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter gen-l10n
-      # Release build signed with the debug key (no Play signing yet), so the
-      # APK installs directly on a phone ("Install unknown apps").
-      - run: flutter build apk --release --build-number=${{ github.run_number }}
+      # Sign with the fixed release key from GitHub Secrets so every build can
+      # update the installed app. Without the secrets the build falls back to
+      # a throw-away debug key (updates then fail; reinstall loses data).
+      - name: Restore release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::warning::ANDROID_KEYSTORE_BASE64/ANDROID_KEYSTORE_PASSWORD chưa có: APK ký bằng khóa debug tạm, không cập nhật đè được."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          {
+            echo "HK_KEYSTORE_PATH=$RUNNER_TEMP/release.jks"
+            echo "HK_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+            echo "HK_KEY_ALIAS=housekeeper"
+          } >> "$GITHUB_ENV"
+      # Version 0.1.<run> / code <run>: every build is newer than the last,
+      # and the release tag (v0.1.<run>) matches what the phone shows.
+      - run: >-
+          flutter build apk --release
+          --build-name=0.1.${{ github.run_number }}
+          --build-number=${{ github.run_number }}
       - run: mv build/app/outputs/flutter-apk/app-release.apk build/HouseKeeper.apk
+      # Refuse to publish an APK signed with an unexpected key (wrong secret).
+      # The fingerprint is public: it is printed by every signed APK.
+      - name: Check signing certificate
+        env:
+          EXPECTED_SHA256: 53611AFAA6AB06CE3359242249EFC60A20F361101D114317324EE3110E62DA1B
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          actual=$("$apksigner" verify --print-certs build/HouseKeeper.apk \
+            | grep -m1 'certificate SHA-256 digest' | awk '{print toupper($NF)}')
+          echo "APK certificate SHA-256: $actual"
+          if [ -n "$HK_KEYSTORE_PATH" ] && [ "$actual" != "$EXPECTED_SHA256" ]; then
+            echo "::error::APK không ký bằng khóa phát hành đã đăng ký."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
@@ -59,7 +94,10 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter gen-l10n
-      - run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+      - run: >-
+          flutter build ios --release --no-codesign
+          --build-name=0.1.${{ github.run_number }}
+          --build-number=${{ github.run_number }}
       # Package Runner.app as an IPA. It must be signed before installing
       # (e.g. Sideloadly/AltStore with an Apple ID, or TestFlight later).
       - name: Package IPA
@@ -84,16 +122,24 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Replace the dev-latest pre-release
+      # One release per build with its own tag, marked "latest", so
+      #  - releases/latest/download/HouseKeeper.apk always points at it, and
+      #  - update checkers (Obtainium) see a new version each time.
+      # Only the newest 5 builds are kept.
+      - name: Publish release v0.1.${{ github.run_number }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          TAG: v0.1.${{ github.run_number }}
         run: |
           gh release delete dev-latest --yes --cleanup-tag || true
-          gh release create dev-latest dist/HouseKeeper.apk dist/HouseKeeper-unsigned.ipa \
-            --prerelease --target "$GITHUB_SHA" \
-            --title "HouseKeeper bản thử nghiệm #${{ github.run_number }}" \
-            --notes "Nhánh ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. Dữ liệu lưu trên máy, chưa có đăng nhập.
+          gh release create "$TAG" dist/HouseKeeper.apk dist/HouseKeeper-unsigned.ipa \
+            --latest --target "$GITHUB_SHA" \
+            --title "HouseKeeper $TAG (bản thử nghiệm)" \
+            --notes "Nhánh ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. Dữ liệu lưu trên máy; đăng nhập bằng tài khoản tạo trên máy.
 
-          - Android: tải HouseKeeper.apk, cho phép cài ứng dụng từ nguồn không xác định rồi cài.
+          - Android: mở https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/HouseKeeper.apk trên điện thoại để cài; hoặc thêm repo vào Obtainium để tự cập nhật.
           - iOS: HouseKeeper-unsigned.ipa chưa ký; cần ký lại (Sideloadly/AltStore với Apple ID) trước khi cài."
+          gh release list --limit 100 --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | startswith("v0.1."))] | sort_by(.createdAt) | reverse | .[5:] | .[].tagName' \
+          | while read -r old; do gh release delete "$old" --yes --cleanup-tag; done

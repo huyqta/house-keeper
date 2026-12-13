@@ -29,11 +29,28 @@ android {
         versionName = flutter.versionName
     }
 
+    // Release key from the environment (CI reads it from GitHub Secrets).
+    // The key must never change: Android only installs an update signed
+    // with the same key as the installed app. See docs/DECISIONS.md.
+    val releaseKeystore = System.getenv("HK_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("HK_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("HK_KEY_ALIAS") ?: "housekeeper"
+                keyPassword = System.getenv("HK_KEY_PASSWORD")
+                    ?: System.getenv("HK_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the release key (local builds) fall back to the debug
+            // key so `flutter run --release` still works.
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 }
