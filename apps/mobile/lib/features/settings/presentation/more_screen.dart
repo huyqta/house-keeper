@@ -9,6 +9,7 @@ import 'package:housekeeper/core/widgets/hk_async_view.dart';
 import 'package:housekeeper/features/ai_settings/data/ai_settings.dart';
 import 'package:housekeeper/features/capture/presentation/capture_providers.dart';
 import 'package:housekeeper/features/household/domain/household.dart';
+import 'package:housekeeper/features/update/presentation/update_providers.dart';
 import 'package:housekeeper/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -24,6 +25,7 @@ class MoreScreen extends ConsumerWidget {
         ref.watch(householdProvider).value ??
         ref.watch(currentHouseholdProvider).requireValue;
     final account = ref.watch(authStateProvider).value?.account;
+    final version = ref.watch(installedVersionProvider).value;
 
     Widget item(
       IconData icon,
@@ -98,6 +100,13 @@ class MoreScreen extends ConsumerWidget {
                   },
                   onTap: () => context.push(Routes.aiSettings),
                 ),
+                if (version != null)
+                  item(
+                    Icons.system_update_outlined,
+                    l10n.moreUpdate,
+                    subtitle: l10n.moreUpdateSubtitle(version.name),
+                    onTap: () => context.push(Routes.update),
+                  ),
               ],
             ),
           ),

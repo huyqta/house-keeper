@@ -2,20 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:housekeeper/core/net/http.dart';
 import 'package:housekeeper/features/capture/data/image_prep.dart';
 import 'package:housekeeper/features/capture/domain/extraction.dart';
 import 'package:meta/meta.dart';
 
-/// Minimal HTTP response, so tests can fake the network.
-typedef HttpResult = ({int status, String body});
-
-/// Sends one request. The default uses `dart:io`.
-typedef HttpTransport = Future<HttpResult> Function(
-  String method,
-  Uri url,
-  Map<String, String> headers,
-  String? body,
-);
+export 'package:housekeeper/core/net/http.dart';
 
 enum GeminiErrorCode {
   /// Key missing, wrong or revoked.
@@ -319,23 +311,3 @@ Map<String, Object?> extractionSchema(List<String> categoryNames) => {
   },
   'required': ['doc_type', 'fields', 'line_items', 'full_text'],
 };
-
-/// `dart:io` transport with a 90 s budget per request.
-Future<HttpResult> ioTransport(
-  String method,
-  Uri url,
-  Map<String, String> headers,
-  String? body,
-) async {
-  final client = HttpClient()..connectionTimeout = const Duration(seconds: 20);
-  try {
-    final req = await client.openUrl(method, url);
-    headers.forEach(req.headers.set);
-    if (body != null) req.add(utf8.encode(body));
-    final res = await req.close().timeout(const Duration(seconds: 90));
-    final text = await res.transform(utf8.decoder).join();
-    return (status: res.statusCode, body: text);
-  } finally {
-    client.close(force: true);
-  }
-}

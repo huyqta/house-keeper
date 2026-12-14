@@ -118,6 +118,10 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Full history + tags, to list the commits since the previous release.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           path: dist
@@ -133,13 +137,30 @@ jobs:
           TAG: v0.1.${{ github.run_number }}
         run: |
           gh release delete dev-latest --yes --cleanup-tag || true
+          # "## Có gì mới" is read by the app's update screen
+          # (lib/features/update/domain/release.dart): keep the heading.
+          prev=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
+          if [ -n "$prev" ] && git rev-parse -q --verify "refs/tags/$prev" >/dev/null; then
+            range="$prev..$GITHUB_SHA"
+          else
+            range="-15 $GITHUB_SHA"
+          fi
+          {
+            echo "## Có gì mới"
+            echo
+            git log --no-merges --pretty='- %s' $range | head -30
+            echo
+            echo "## Cài đặt"
+            echo
+            echo "Nhánh ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. Dữ liệu lưu trên máy."
+            echo
+            echo "- Android: app tự báo bản mới khi mở; hoặc mở https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/HouseKeeper.apk trên điện thoại."
+            echo "- iOS: HouseKeeper-unsigned.ipa chưa ký; cần ký lại (Sideloadly/AltStore với Apple ID) trước khi cài."
+          } > notes.md
           gh release create "$TAG" dist/HouseKeeper.apk dist/HouseKeeper-unsigned.ipa \
             --latest --target "$GITHUB_SHA" \
             --title "HouseKeeper $TAG (bản thử nghiệm)" \
-            --notes "Nhánh ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. Dữ liệu lưu trên máy; đăng nhập bằng tài khoản tạo trên máy.
-
-          - Android: mở https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/HouseKeeper.apk trên điện thoại để cài; hoặc thêm repo vào Obtainium để tự cập nhật.
-          - iOS: HouseKeeper-unsigned.ipa chưa ký; cần ký lại (Sideloadly/AltStore với Apple ID) trước khi cài."
+            --notes-file notes.md
           gh release list --limit 100 --json tagName,createdAt \
             --jq '[.[] | select(.tagName | startswith("v0.1."))] | sort_by(.createdAt) | reverse | .[5:] | .[].tagName' \
           | while read -r old; do gh release delete "$old" --yes --cleanup-tag; done

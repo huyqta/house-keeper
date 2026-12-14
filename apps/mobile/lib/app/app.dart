@@ -3,6 +3,7 @@ import 'package:housekeeper/app/providers.dart';
 import 'package:housekeeper/app/router.dart';
 import 'package:housekeeper/core/theme/app_theme.dart';
 import 'package:housekeeper/core/widgets/hk_async_view.dart';
+import 'package:housekeeper/features/update/presentation/update_screen.dart';
 import 'package:housekeeper/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,7 +36,8 @@ class HouseKeeperApp extends ConsumerWidget {
           data: mq.copyWith(
             textScaler: mq.textScaler.clamp(maxScaleFactor: 1.3),
           ),
-          child: _HouseholdGate(child: child!),
+          // Update check first, then local data and sign-in.
+          child: LaunchUpdateGate(child: _HouseholdGate(child: child!)),
         );
       },
     );

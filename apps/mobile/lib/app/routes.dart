@@ -27,4 +27,7 @@ abstract final class Routes {
 
   /// User's own Gemini key (BYOK).
   static const aiSettings = '/more/ai';
+
+  /// Check for a newer APK on demand.
+  static const update = '/more/update';
 }

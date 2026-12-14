@@ -12,6 +12,21 @@ Ghi mỗi quyết định kỹ thuật hoặc giả định mới theo mẫu dư
 - Hệ quả: ảnh hưởng tới phần nào
 ```
 
+## 2026-12-14 – Cập nhật ngay trong app (Android) khi mở app
+- Bối cảnh: chủ dự án muốn màn đầu tiên khi mở app báo có bản mới, hiện thông tin bản cập nhật và nút Cập nhật; không có bản mới thì vào thẳng đăng nhập hoặc màn chính.
+- Quyết định:
+  - `LaunchUpdateGate` bọc ngoài mọi màn hình (trong `MaterialApp.builder`, trước cổng dữ liệu/đăng nhập). Khi mở app, nó gọi `GET api.github.com/repos/huyqta/house-keeper/releases/latest` (repo công khai, không cần token; đổi được bằng `--dart-define=HK_UPDATE_REPO`). Chờ tối đa 5 giây; mất mạng, lỗi, GitHub giới hạn lượt gọi hay chạy trên iOS thì mở app bình thường. "Để sau" chỉ bỏ qua lần mở này.
+  - So sánh bằng versionCode (= số lần chạy CI = phần cuối tag `v0.1.<n>`), lấy từ hệ điều hành qua MethodChannel `vn.housekeeper/app_update` trong `MainActivity`. Bỏ qua release nháp, pre-release và release không có `HouseKeeper.apk`.
+  - "Có gì mới" là các dòng dưới tiêu đề `## Có gì mới` trong mô tả release. CI tự ghi danh sách tiêu đề commit kể từ release trước (bước publish trong `build.yml`); app bỏ tiền tố Conventional Commits khi hiển thị.
+  - Cập nhật: tải APK bằng `dart:io` vào `<cache>/updates/` (xóa bản tải cũ), đối chiếu kích thước và SHA-256 mà GitHub báo (`digest`) rồi mới cài. Mở trình cài đặt hệ thống qua `FileProvider` riêng (`UpdateFileProvider`, chỉ chia sẻ thư mục `cache/updates`). Android chỉ cho cài đè APK ký cùng khóa, nên APK lạ không thể thay app. Lần đầu Android hỏi quyền "Cài ứng dụng không rõ nguồn gốc"; app mở trang cài đặt và tự cài tiếp khi người dùng quay lại.
+  - Thêm → "Cập nhật ứng dụng" (chỉ trên Android) để kiểm tra lại bất cứ lúc nào.
+  - Không thêm gói Dart nào (không dùng `package_info_plus`, `ota_update`, `url_launcher`): MethodChannel tự viết khoảng 60 dòng Kotlin. Thêm `androidx.core:core` vào Gradle (cho `FileProvider`) và quyền `REQUEST_INSTALL_PACKAGES`.
+- Phương án đã cân nhắc: chỉ mở link APK bằng trình duyệt (ít mã hơn nhưng phải qua thanh thông báo tải xuống, không kiểm SHA-256); Obtainium (vẫn dùng được song song); Google Play In-App Updates (cần phát hành lên Play).
+- Hệ quả:
+  - Bản v0.1.8 trở về trước chưa có tính năng này: cần cài tay một lần bản đầu tiên có nó; từ đó app tự báo.
+  - Google Play hạn chế quyền `REQUEST_INSTALL_PACKAGES`: khi làm nhiệm vụ #16 phải bỏ quyền này và tắt cổng cập nhật cho bản phát hành trên Play (ví dụ bằng flavor).
+  - Mỗi lần mở app có một lượt gọi GitHub API không xác thực (60 lượt/giờ/IP), đủ cho một gia đình; vượt mức thì chỉ bỏ qua lần kiểm tra đó.
+
 ## 2026-12-13 – Chụp hóa đơn, đọc bằng Gemini ngay trong app (khóa do người dùng nhập)
 - Bối cảnh: chủ dự án muốn chụp hóa đơn trong app, để AI đọc rồi lưu vào sổ, chưa cần server. Bot Zalo bị gác lại vì cần server nhận webhook. Chủ dự án chọn: app gọi thẳng Gemini, khóa API do người dùng tự nhập (BYOK), dữ liệu lưu SQLite trên máy.
 - Quyết định:

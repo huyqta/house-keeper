@@ -15,6 +15,7 @@ import 'package:housekeeper/features/ledger/presentation/entry_form_screen.dart'
 import 'package:housekeeper/features/ledger/presentation/ledger_screen.dart';
 import 'package:housekeeper/features/settings/presentation/categories_screen.dart';
 import 'package:housekeeper/features/settings/presentation/more_screen.dart';
+import 'package:housekeeper/features/update/presentation/update_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 export 'package:housekeeper/app/routes.dart';
@@ -111,6 +112,11 @@ GoRouter createRouter({
                     path: 'ai',
                     parentNavigatorKey: rootKey,
                     builder: (_, _) => const AiSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'update',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, _) => const UpdateCheckScreen(),
                   ),
                 ],
               ),

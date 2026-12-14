@@ -440,5 +440,80 @@
       }
     }
   },
-  "moreAiOff": "Chưa có khóa Gemini"
+  "moreAiOff": "Chưa có khóa Gemini",
+  "updateChecking": "Đang kiểm tra bản mới…",
+  "updateTitle": "Có bản cập nhật mới",
+  "updateVersion": "Phiên bản {version}",
+  "@updateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateInstalled": "Bạn đang dùng {version}",
+  "@updateInstalled": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updatePublished": "Phát hành {date} · {size} MB",
+  "@updatePublished": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "updateSize": "{size} MB",
+  "@updateSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWhatsNew": "Có gì mới",
+  "updateNoNotes": "Bản sửa lỗi và cải tiến nhỏ.",
+  "updateDataKept": "Sổ ghi, ảnh và tài khoản trên máy được giữ nguyên khi cập nhật.",
+  "updateNow": "Cập nhật",
+  "updateLater": "Để sau",
+  "updateDownloading": "Đang tải {percent}%",
+  "@updateDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updateNeedsPermission": "Bật “Cho phép từ nguồn này” cho HouseKeeper rồi quay lại app, việc cài đặt sẽ tiếp tục.",
+  "updateInstallerOpened": "Đã mở trình cài đặt. Nếu bạn lỡ đóng, bấm Cập nhật lần nữa.",
+  "updateNetworkError": "Không tải được bản mới. Kiểm tra mạng rồi thử lại.",
+  "updateBadFile": "Tệp tải về bị lỗi. Hãy thử lại.",
+  "updateInstallFailed": "Không mở được trình cài đặt của máy.",
+  "updateScreenTitle": "Cập nhật ứng dụng",
+  "updateCheckFailed": "Không kiểm tra được bản mới. Kiểm tra mạng rồi thử lại.",
+  "updateUnsupported": "Chỉ bản Android cập nhật được ngay trong app.",
+  "updateUpToDate": "Bạn đang dùng bản mới nhất ({version}).",
+  "@updateUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "moreUpdate": "Cập nhật ứng dụng",
+  "moreUpdateSubtitle": "Phiên bản {version}",
+  "@moreUpdateSubtitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

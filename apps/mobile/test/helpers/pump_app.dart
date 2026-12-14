@@ -14,8 +14,11 @@ import 'package:housekeeper/features/capture/data/gemini_client.dart';
 import 'package:housekeeper/features/capture/data/image_prep.dart';
 import 'package:housekeeper/features/capture/data/photo_files.dart';
 import 'package:housekeeper/features/capture/presentation/capture_providers.dart';
+import 'package:housekeeper/features/update/presentation/update_providers.dart';
 import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
+
+import 'fake_update.dart';
 
 /// Sign-in state the app starts in.
 enum AuthSeed {
@@ -110,6 +113,7 @@ extension PumpApp on WidgetTester {
     Map<String, String>? secrets,
     PhotoPicker? picker,
     HttpTransport? gemini,
+    FakeUpdate? update,
   }) async {
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     view
@@ -119,6 +123,10 @@ extension PumpApp on WidgetTester {
 
     final photoDir = Directory.systemTemp.createTempSync('hk_photos');
     addTearDown(() => photoDir.deleteSync(recursive: true));
+    // Default: a platform without in-app updates (no GitHub call).
+    final updates = update ?? FakeUpdate(installed: null);
+    final cacheDir = Directory.systemTemp.createTempSync('hk_cache');
+    addTearDown(() => cacheDir.deleteSync(recursive: true));
 
     // Synchronous stream teardown avoids pending timers in widget tests.
     final db = AppDatabase(
@@ -138,6 +146,10 @@ extension PumpApp on WidgetTester {
         photoPickerProvider.overrideWithValue(picker ?? FakePhotoPicker()),
         geminiClientProvider.overrideWithValue(
           GeminiClient(transport: gemini ?? offlineGemini),
+        ),
+        appUpdatePlatformProvider.overrideWithValue(updates),
+        updateRepositoryProvider.overrideWithValue(
+          updates.repository(cacheDir),
         ),
       ],
     );
